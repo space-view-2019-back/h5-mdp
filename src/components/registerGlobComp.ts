@@ -7,6 +7,14 @@ import {
   Layout,
 } from 'ant-design-vue';
 
+import VXETable from 'vxe-table'
+import 'vxe-table/lib/style.css'
+
+
+function useTable (app) {
+  app.use(VXETable)
+}
+
 const compList = [AntButton.Group];
 
 export function registerGlobComp(app: App) {
@@ -14,5 +22,5 @@ export function registerGlobComp(app: App) {
     app.component(comp.name || comp.displayName, comp);
   });
 
-  app.use(Input).use(Button).use(Layout);
+  app.use(Input).use(Button).use(Layout).use(useTable);
 }

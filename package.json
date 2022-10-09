@@ -148,7 +148,12 @@
     "vite-plugin-vue-setup-extend": "^0.1.0",
     "vite-plugin-windicss": "^1.5.1",
     "vue-eslint-parser": "^8.0.1",
-    "vue-tsc": "^0.29.3"
+    "vue-tsc": "^0.29.3",
+    "xe-utils": "3.5.6",
+    "vxe-table": "4.3.5",
+    "unplugin-vue-components": "0.22.8",
+    "unplugin-auto-import": "0.11.2",
+    "element-plus": "2.2.17"
   },
   "resolutions": {
     "//": "Used to install imagemin dependencies, because imagemin may not be installed in China. If it is abroad, you can delete it",

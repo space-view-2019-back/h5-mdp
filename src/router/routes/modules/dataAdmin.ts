@@ -8,7 +8,6 @@ const router: AppRouteModule = {
   name: '数据管理',
   redirect: '/dataAdmin/index',
   meta: {
-    hideChildrenInMenu: true,
     title: t('routes.dataAdmin.dataAdmin'),
     orderNo: 2,
   },
@@ -22,6 +21,15 @@ const router: AppRouteModule = {
       meta: {
         title: t('routes.dataAdmin.dataAdmin'),
         hideMenu: true,
+      },
+    },
+    {
+      path: 'auxiliarydata',
+      name: 'auxiliarydata',
+      component: () => import('/@/views/auxiliaryData/index.vue'),
+      meta: {
+        orderNo: 2,
+        title: t('routes.dataAdmin.dataAdmin'),
       },
     },
   ],

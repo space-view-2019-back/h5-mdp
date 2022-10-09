@@ -148,6 +148,8 @@ export interface GlobConfig {
   shortName: string;
   // webSocketUrl
   webSocketUrl: string;
+  // 测试环境URL
+  devUrl: string,
 }
 export interface GlobEnvConfig {
   // Site title
@@ -163,4 +165,7 @@ export interface GlobEnvConfig {
 
   // websoket 链接
   VITE_GLOB_WEB_SOKET_URL: string;
+
+  // 测试环境URL
+  VITE_GLOB_DEV_URL: string,
 }

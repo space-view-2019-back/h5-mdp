@@ -30,6 +30,8 @@ export interface Result<T = any> {
   type: 'success' | 'error' | 'warning';
   message: string;
   result: T;
+  status: boolean,
+  success: boolean,
 }
 
 // multipart/form-data: upload file
