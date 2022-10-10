@@ -93,10 +93,10 @@ export const useSchemas = (changeFrom): FormSchema[] => {
       field: 'times',
       component: 'RangePicker',
       label: '',
-      labelWidth: 80,
+      labelWidth: -80,
       defaultValue: [moment(plusDay(moment(), -30 * 1)), moment()],
       colProps: {
-        span: 6,
+        span: 5,
       },
       slot: 'picker',
     },
@@ -105,9 +105,9 @@ export const useSchemas = (changeFrom): FormSchema[] => {
       field: '5',
       component: 'Select',
       label: '辅助数据统计：',
-      labelWidth: 120,
+      labelWidth: 140,
       colProps: {
-        span: 4,
+        span: 6,
       },
       slot: 'statistics',
     },
@@ -118,7 +118,6 @@ export const useSchemas = (changeFrom): FormSchema[] => {
 
 export const useTableOptions = () => {
   return {
-    border: true,
     stripe: true,
     showOverflow: true,
     loading: false,
@@ -133,11 +132,10 @@ export const useTableOptions = () => {
     columns: [
       { type: 'seq', width: 50, title: '序号', align: 'center' },
       {
-        field: '',
+        field: 'srcType',
         title: '数据来源',
         showHeaderOverflow: true,
         align: 'center',
-        slots: { default: 'source' },
       },
       {
         field: '',
@@ -161,7 +159,7 @@ export const useTableOptions = () => {
         align: 'center',
         slots: { default: 'fileSize' },
       },
-      { field: 'cacheTime', title: '起点时间', showHeaderOverflow: true, align: 'center' },
+      { field: 'startTime', title: '起点时间', showHeaderOverflow: true, align: 'center' },
       { field: 'endTime', title: '终点时间', showHeaderOverflow: true, align: 'center' },
       { field: 'fileTime', title: '发布时间', showHeaderOverflow: true, align: 'center' },
       { field: 'createTime', title: '下载时间', showHeaderOverflow: true, align: 'center' },

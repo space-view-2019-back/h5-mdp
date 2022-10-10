@@ -112,7 +112,7 @@ export const openNotification = (
 };
 
 // 返回文件
-export const getSize = (limit) => {
+export const getSize = (limit: number) => {
   var size = '';
   if (limit < 0.1 * 1024) {
     //小于0.1KB，则转化成B
@@ -136,4 +136,14 @@ export const getSize = (limit) => {
     return sizeStr.substring(0, index) + sizeStr.substr(index + 3, 2);
   }
   return size;
+};
+
+export const download = (url: string, fileName: string): void => {
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  a.style.display = 'none';
+  a.target = "_blank"
+  a.click();
+  setTimeout(() => a.remove(), 0);
 };

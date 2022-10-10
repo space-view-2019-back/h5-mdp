@@ -3,21 +3,16 @@
     <!-- <Table /> -->
 
     <vxe-grid ref="xGrid" class="my-grid88" v-bind="gridOptions">
-      <template #source="{ row }">
-        <div>
-          {{ row.source }}
-        </div>
-      </template>
-
       <template #type="{ row }">
         <div>
-          {{ getFileType(row.type) }}
+          <Tag color="processing"> {{ getFileType(row.type) }} </Tag>
         </div>
       </template>
 
       <template #fileName="{ row }">
         <div class="flex items-center">
-          <img style="width: 12px; height: 15px" src="src/assets/images/file.png" alt="" />
+          <img style="width: 12px; height: 15px" v-if="row.type !== 5" src="src/assets/images/file.png" alt="" />
+          <img style="width: 15px; height: 15px" v-else src="src/assets/images/fileFolder.png" alt="" />
           <div class="flex-1 ml-2">{{ row.fileName }}</div>
         </div>
       </template>
@@ -29,8 +24,8 @@
       </template>
 
       <template #operation="{ row }">
-        <a-button type="link" @click="showDetailEvent(row)">详情</a-button>
-        <a-button type="link" @click="download(row)">下载</a-button>
+        <a-button type="link" @click="showDetailEvent(row)" v-if="row.type === 5">详情</a-button>
+        <a-button type="link" @click="downloadFile(row)">下载</a-button>
       </template>
     </vxe-grid>
 
@@ -42,7 +37,9 @@
       @register="register"
       :showCancelBtn="false"
       :showOkBtn="false"
+      :getFileType="getFileType"
       :fileDetail="fileDetail"
+      :fileInfo="fileInfo"
       width="60%"
       :minHeight="600"
     />
@@ -52,12 +49,12 @@
 <script setup lang="ts">
   import { reactive, ref, nextTick, onMounted, onUnmounted, defineProps } from 'vue';
   import { VxeGridProps, VxeGridInstance } from 'vxe-table';
-  import { Pagination } from 'ant-design-vue';
+  import { Pagination, Tag } from 'ant-design-vue';
   import { useModal } from '/@/components/Modal';
   import FolderInfoModal from './FolderInfoModal.vue';
   import { downloadUrl, showDetailApi } from '/@/api/dataAdmin/auxiliaryData';
   import EventBus from '/@/utils/eventbus';
-  import { getSize } from '/@/utils/index';
+  import { getSize, download } from '/@/utils/index';
   import { useTableOptions } from '../hooks/index';
 
   const props = defineProps(['srcSelect', 'typeSelect']);
@@ -67,27 +64,29 @@
 
   const gridOptions = reactive(useTableOptions() as VxeGridProps);
 
-  const fileDetail = ref([])
+  const fileDetail = ref([]);
+  const fileInfo = ref({});
   const showDetailEvent = async (row: any) => {
-    const query = encodeURIComponent('dataId') + '=' + encodeURIComponent(row.id)
+    const query = encodeURIComponent('dataId') + '=' + encodeURIComponent(row.id);
     const res = await showDetailApi(query);
     fileDetail.value = res.info;
+    fileInfo.value = row;
     openModal(true);
   };
 
-  const download = (row) => {
-    const a = document.createElement('a');
-    a.href = `${downloadUrl}?idList=${row.id}`; //file.url
-    a.style.display = 'none';
-    a.click();
-    nextTick(() => a.remove());
+  // a.href = ; //file.url
+  const downloadFile = (row) => {
+    const url = `${downloadUrl}?idList=${row.id}`;
+    const fileName = `${row.id}.txt`;
+    console.log(url);
+    
+    download(url, fileName);
   };
 
   const total = ref(0);
   // 列表监听
   onMounted(() => {
     EventBus.$on('changeList', (list) => {
-      console.log(list, 'changeList');
       total.value = list.total;
       setList(list.records);
     });
@@ -114,14 +113,21 @@
   };
 
   const getFileType = (type) => {
-    return props.typeSelect.find((item) => item.value === String(type)).label;
+    let item = props.typeSelect.find((item) => item.value === String(type));
+    if (item === -1) {
+      item = props.srcSelect.find((item) => item.value === String(type));
+    }
+    return typeof item === 'object' ? item.label : '';
   };
 </script>
 
 <style lang="less" scoped>
   .auxiliary-table {
-    margin-top: 20px;
-    height: 89%;
+    background-color: #fff;
+    height: 100%;
+    .vxe-grid {
+      height: calc(100% - 25px);
+    }
     .pagination {
       display: flex;
       justify-content: center;

@@ -10,7 +10,7 @@
       <template #picker="{ model, field }">
         <RangePicker
           v-model:value="model[field]"
-          style="width: 400px"
+          style="width: 100%"
           @change="changeFrom"
           :ranges="ranges"
           :show-time="{
@@ -56,7 +56,6 @@
       const query = { ...page };
       const values = basicForm.value.getFieldsValue();
       const { times, source, typeList, timeType } = values;
-      console.log(values);
 
       if (Array.isArray(times) && times[1]) {
         query['startTime'] = moment(times[0]).format('yyyy-MM-DD HH:mm:ss');
@@ -64,9 +63,7 @@
       }
       query['typeList'] = [...(source || []), ...(typeList || [])];
       query['timeType'] = timeType;
-      console.log(query, 'query');
       const list = await getListApi(query);
-      console.log(list, 'list');
       EventBus.$emit('changeList', list.info);
     });
   };
@@ -74,7 +71,6 @@
   const schemas = useSchemas(changeFrom);
   const [register, { setProps }] = useForm({ schemas });
   watch([() => props.srcSelect, props.typeSelect], () => {
-    console.log(props.srcSelect, 'props.srcSelect');
     let schema = schemas.find((item) => item.field === 'source') || { componentProps: {} };
     // 数据来源
     (schema.componentProps as any).options = props.srcSelect;
@@ -114,6 +110,7 @@
 
 <style lang="less" scoped>
   .select {
+    margin-bottom: 20px;
     position: relative;
     padding: 0 10px;
     z-index: 20;
@@ -126,16 +123,21 @@
 
     ::v-deep(.ant-row) {
       display: flex;
+      flex-wrap: wrap;
       .ant-col {
         flex: inherit;
         display: inline-block;
       }
+   
       .ant-form-item {
         margin-bottom: 0;
       }
       .content {
         white-space: normal;
         transform: translateY(-7px);
+      }
+      .ant-col-6 {
+        min-width: 280px;
       }
     }
   }

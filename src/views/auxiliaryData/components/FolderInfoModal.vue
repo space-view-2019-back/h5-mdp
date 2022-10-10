@@ -6,20 +6,31 @@
       <div class="fileInfo">
         <div class="title">文件信息</div>
         <div class="content">
-          <div class="item">类型：</div>
-          <div class="item">文件数量：</div>
-          <div class="item">大小：</div>
-          <div class="item">文件描述：</div>
-          <div class="item">起点时间：</div>
-          <div class="item">终点时间：</div>
-          <div class="item">发布时间：</div>
-          <div class="item">下载时间：</div>
-          <div class="item">数据来源：</div>
+          <div class="item">类型：{{ getFileType(props.fileInfo.type) }}</div>
+          <div class="item">文件数量：{{ props.fileInfo.fileNum }}</div>
+          <div class="item">大小：{{ getSize(props.fileInfo.fileSize) }}</div>
+          <div class="item">起点时间：{{ props.fileInfo.startTime }}</div>
+          <div class="item">终点时间：{{ props.fileInfo.endTime }}</div>
+          <div class="item">发布时间：{{ props.fileInfo.fileTime }}</div>
+          <div class="item">下载时间：{{ props.fileInfo.createTime }}</div>
+          <div class="item">数据来源：{{ props.fileInfo.srcType }}</div>
+          <div class="item" style="width: 100%">文件描述：{{ props.fileInfo.fileName }}</div>
         </div>
       </div>
 
       <div class="fileTable">
-        <div class="title">详细信息</div>
+        <div class="title">
+          <div class="text">详细信息</div>
+          <div class="download">
+            <a-button
+              @click="selectDownload()"
+              type="primary"
+              :loading="btnLoading"
+              v-if="checkedKeys.length"
+              >下载</a-button
+            >
+          </div>
+        </div>
         <div class="container">
           <div class="table-herder">
             <div class="name">
@@ -33,7 +44,7 @@
           </div>
           <Tree
             checkable
-            :tree-data="treeData"
+            :tree-data="props.fileDetail"
             v-model:expandedKeys="expandedKeys"
             v-model:selectedKeys="selectedKeys"
             v-model:checkedKeys="checkedKeys"
@@ -41,11 +52,13 @@
           >
             <template #title="row">
               <div class="tree-node">
-                <div class="name item">leaf 0-1 {{ row.name }} {{}}</div>
-                <div class="size item">1024</div>
-                <div class="type item">mp3</div>
+                <div class="name item">{{ row.fileName }} {{}}</div>
+                <div class="size item">{{ getSize(row.fileSize) }}</div>
+                <div class="type item">{{ getFileType(row.type) }}</div>
                 <div class="date item">2020-08-01</div>
-                <div class="operation item"> <a-button type="link">下载</a-button></div>
+                <div class="operation item">
+                  <a-button type="link" @click="downloadFile(row)">下载</a-button></div
+                >
               </div>
             </template>
           </Tree>
@@ -56,144 +69,79 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, watch } from 'vue';
-  import { Tree, Checkbox } from 'ant-design-vue';
+  import { ref, watch, defineProps, nextTick } from 'vue';
+  import { Tree } from 'ant-design-vue';
   import { BasicModal } from '/@/components/Modal';
-  import { TreeDataItem } from 'ant-design-vue/es/tree/Tree';
-  import Table from './FolderInfoTable.vue';
+  import { downloadUrl } from '/@/api/dataAdmin/auxiliaryData';
+  import { getSize, download } from '/@/utils/index';
+
+  const props = defineProps(['fileDetail', 'getFileType', 'fileInfo']);
 
   // （受控）展开指定的树节点
-  const expandedKeys = ref<string[]>(['0-0-0', '0-0-1']);
+  const expandedKeys = ref<string[]>([]);
   // （受控）设置选中的树节点
-  const selectedKeys = ref<string[]>(['0-0-0', '0-0-1']);
+  const selectedKeys = ref<string[]>([]);
   // 	（受控）选中复选框的树节点
-  const checkedKeys = ref<string[]>(['0-0-1-0', '0-0-1']);
-
-  // 全选按钮
-  // const checkedAll = ref<boolean>(false);
+  const checkedKeys = ref<string[]>([]);
 
   const replaceFields = {
     children: 'child',
-    title: 'name',
   };
 
-  const arr: TreeDataItem[] = [
-    {
-      name: 'parent 1',
-      key: '0-0',
-      child: [
-        {
-          name: '张晨成',
-          key: '0-0-0',
-          child: [
-            { name: 'leaf', key: '0-0-0-0' },
-            { name: 'leaf', key: '0-0-0-1' },
-          ],
-        },
-        {
-          name: 'parent 1-1',
-          key: '0-0-1',
-          child: [{ key: '0-0-1-0', name: 'zcvc' }],
-        },
-        {
-          name: 'parent 1-1',
-          key: '0-0-1',
-          child: [{ key: '0-0-1-0', name: 'zcvc' }],
-        },
-        {
-          name: 'parent 1-1',
-          key: '0-0-1',
-          child: [{ key: '0-0-1-0', name: 'zcvc' }],
-        },
-        {
-          name: 'parent 1-1',
-          key: '0-0-1',
-          child: [{ key: '0-0-1-0', name: 'zcvc' }],
-        },
-        {
-          name: 'parent 1-1',
-          key: '0-0-1',
-          child: [{ key: '0-0-1-0', name: 'zcvc' }],
-        },
-        {
-          name: 'parent 1-1',
-          key: '0-0-1',
-          child: [{ key: '0-0-1-0', name: 'zcvc' }],
-        },
-        {
-          name: 'parent 1-1',
-          key: '0-0-1',
-          child: [{ key: '0-0-1-0', name: 'zcvc' }],
-        },
-        {
-          name: 'parent 1-1',
-          key: '0-0-1',
-          child: [{ key: '0-0-1-0', name: 'zcvc' }],
-        },
-        {
-          name: 'parent 1-1',
-          key: '0-0-1',
-          child: [{ key: '0-0-1-0', name: 'zcvc' }],
-        },
-        {
-          name: 'parent 1-1',
-          key: '0-0-1',
-          child: [{ key: '0-0-1-0', name: 'zcvc' }],
-        },
-        {
-          name: 'parent 1-1',
-          key: '0-0-1',
-          child: [{ key: '0-0-1-0', name: 'zcvc' }],
-        },
-        {
-          name: 'parent 1-1',
-          key: '0-0-1',
-          child: [{ key: '0-0-1-0', name: 'zcvc' }],
-        },
-        {
-          name: 'parent 1-1',
-          key: '0-0-1',
-          child: [{ key: '0-0-1-0', name: 'zcvc' }],
-        },
-        {
-          name: 'parent 1-1',
-          key: '0-0-1',
-          child: [{ key: '0-0-1-0', name: 'zcvc' }],
-        },
-        {
-          name: 'parent 1-1',
-          key: '0-0-1',
-          child: [{ key: '0-0-1-0', name: 'zcvc' }],
-        },
-        {
-          name: 'parent 1-1',
-          key: '0-0-1',
-          child: [{ key: '0-0-1-0', name: 'zcvc' }],
-        },
-        {
-          name: 'parent 1-1',
-          key: '0-0-1',
-          child: [{ key: '0-0-1-0', name: 'zcvc' }],
-        },
-      ],
-    },
-  ];
-  const treeData = ref(arr);
+  watch(selectedKeys, (current, prev) => {
+    if (!current[0] && prev[0]) {
+      checkedKeys.value.splice(
+        checkedKeys.value.findIndex((item) => item === prev[0]),
+        1,
+      );
+      return;
+    }
 
-  watch(expandedKeys, () => {
-    console.log('expandedKeys', expandedKeys.value);
-  });
-  watch(selectedKeys, () => {
-    console.log('selectedKeys', selectedKeys.value);
-  });
-  watch(checkedKeys, () => {
-    console.log('checkedKeys', checkedKeys.value);
+    const nodeIndex = { ...selectedKeys.value }[0];
+    if (checkedKeys.value.includes(nodeIndex)) {
+      checkedKeys.value.splice(
+        checkedKeys.value.findIndex((item) => item === nodeIndex),
+        1,
+      );
+    } else {
+      checkedKeys.value.push(nodeIndex);
+    }
   });
 
   const targetElement = () => {
-    console.log();
-
     return document.getElementById('basicModal');
+  };
+
+  const downloadFile = (row) => {
+    const url = `${downloadUrl}?idList=${row.id}`;
+    const fileName = `${row.id}.txt`;
+    download(url, fileName);
+  };
+
+  const btnLoading = ref<boolean>(false);
+  const selectDownload = () => {
+    btnLoading.value = true;
+    // 获取到ids
+    const ids = [];
+    props.fileDetail.forEach((item, index) => {
+      if (checkedKeys.value.includes(`0-${index}`)) {
+        ids.push(item.id);
+      }
+    });
+
+    ids.forEach((item, index) => {
+      const url = `${downloadUrl}?idList=${item}`;
+      const fileName = `${item}`;
+      setTimeout(() => {
+        console.log(url);
+        download(url, fileName);
+      }, 100 * (index + 1));
+    });
+
+    nextTick(() => {
+      checkedKeys.value = [];
+      btnLoading.value = false;
+    });
   };
 </script>
 
@@ -202,6 +150,19 @@
     ::v-deep .vben-basic-title {
       font-size: 20px;
     }
+    ::v-deep .scrollbar__view > div {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+
+      .fileInfo {
+        flex: 0 1 auto;
+      }
+      .container {
+        flex: 1 1 auto;
+        overflow-y: auto;
+      }
+    }
   }
   .operation {
     button {
@@ -209,6 +170,7 @@
       height: 0;
     }
   }
+
   .fileInfo {
     margin-bottom: 30px;
     .title {
@@ -228,9 +190,13 @@
   }
   .fileTable {
     .title {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 12px;
+      display: flex;
+      .text {
+        flex: 1;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
     }
     .container {
       border: 1px solid #e9ebef;
@@ -257,8 +223,7 @@
         }
       }
       .ant-tree {
-        min-height: 310px;
-        max-height: 500px;
+        height: 320px;
         overflow-y: auto;
         overflow-x: hidden;
         ::v-deep(li) {

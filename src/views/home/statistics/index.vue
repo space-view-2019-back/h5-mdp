@@ -1,5 +1,5 @@
 <template>
-  <div class="p-5">
+  <div>
     <div class="flex justify-between"> <Category /> <TotalCard /></div>
     <div class="mt-5">
       <LineCahrt />
