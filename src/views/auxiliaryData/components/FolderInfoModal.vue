@@ -55,7 +55,7 @@
                 <div class="name item">{{ row.fileName }} {{}}</div>
                 <div class="size item">{{ getSize(row.fileSize) }}</div>
                 <div class="type item">{{ getFileType(row.type) }}</div>
-                <div class="date item">2020-08-01</div>
+                <div class="date item">{{ row.createTime }}</div>
                 <div class="operation item">
                   <a-button type="link" @click="downloadFile(row)">下载</a-button></div
                 >
