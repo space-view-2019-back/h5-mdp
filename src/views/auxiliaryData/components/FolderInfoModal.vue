@@ -6,6 +6,7 @@
       <div class="fileInfo">
         <div class="title">文件信息</div>
         <div class="content">
+          <div class="item" style="width: 100%">文件描述：{{ props.fileInfo.fileName }}</div>
           <div class="item">类型：{{ getFileType(props.fileInfo.type) }}</div>
           <div class="item">文件数量：{{ props.fileInfo.fileNum }}</div>
           <div class="item">大小：{{ getSize(props.fileInfo.fileSize) }}</div>
@@ -14,7 +15,6 @@
           <div class="item">发布时间：{{ props.fileInfo.fileTime }}</div>
           <div class="item">下载时间：{{ props.fileInfo.createTime }}</div>
           <div class="item">数据来源：{{ props.fileInfo.srcType }}</div>
-          <div class="item" style="width: 100%">文件描述：{{ props.fileInfo.fileName }}</div>
         </div>
       </div>
 
@@ -172,7 +172,7 @@
   }
 
   .fileInfo {
-    margin-bottom: 30px;
+    margin-bottom: 10px;
     .title {
       font-size: 18px;
       font-weight: 700;
@@ -223,7 +223,7 @@
         }
       }
       .ant-tree {
-        height: 320px;
+        height: 300px;
         overflow-y: auto;
         overflow-x: hidden;
         ::v-deep(li) {
