@@ -30,7 +30,7 @@
     </vxe-grid>
 
     <div class="pagination">
-      <Pagination size="small"  :show-total="total => `共${total}条`" :total="total" show-quick-jumper @change="pageChange" />
+      <Pagination size="small" :total="total" show-quick-jumper @change="pageChange" />
     </div>
 
     <FolderInfoModal
@@ -74,7 +74,7 @@
     openModal(true);
   };
 
-  // 下载文件
+  // a.href = ; //file.url
   const downloadFile = (row) => {
     const url = `${downloadUrl}?idList=${row.id}`;
     const fileName = `${row.id}.txt`;
@@ -112,7 +112,6 @@
     });
   };
 
-  // 获取文件类型
   const getFileType = (type) => {
     let item = props.typeSelect.find((item) => item.value === String(type));
     if (item === -1) {

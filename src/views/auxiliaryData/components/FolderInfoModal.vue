@@ -84,12 +84,10 @@
   // 	（受控）选中复选框的树节点
   const checkedKeys = ref<string[]>([]);
 
- 
   const replaceFields = {
-    children: 'child', // 子级使用字段
+    children: 'child',
   };
 
-  // 点击选中
   watch(selectedKeys, (current, prev) => {
     if (!current[0] && prev[0]) {
       checkedKeys.value.splice(
@@ -110,19 +108,16 @@
     }
   });
 
-  // 挂载到指定元素
   const targetElement = () => {
     return document.getElementById('basicModal');
   };
 
-  // 下载文件
   const downloadFile = (row) => {
     const url = `${downloadUrl}?idList=${row.id}`;
     const fileName = `${row.id}.txt`;
     download(url, fileName);
   };
 
-  // 批量下载
   const btnLoading = ref<boolean>(false);
   const selectDownload = () => {
     btnLoading.value = true;
