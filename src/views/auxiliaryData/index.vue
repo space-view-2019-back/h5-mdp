@@ -14,12 +14,14 @@
   const srcSelect = ref([]);
   const typeSelect = ref([]);
 
+  // 获取下拉框选项
   onBeforeMount(async () => {
     const res = await getSelectVoApi();
     srcSelect.value = res.info.srcSelect || [];
     typeSelect.value = res.info.typeSelect || [];
   });
-
+  
+  // 获取容器高度
   const container = reactive<{ auxiliaryData: attributeType; select: attributeType }>({
     auxiliaryData: { height: 0, width: 0 },
     select: { height: 0, width: 0 },
@@ -37,6 +39,7 @@
     container.select = select;
   });
 
+  // 返回剩余高度
   const getHeight = computed(() => {
     return container.auxiliaryData.height - (container.select.height + 29) + 'px';
   });
