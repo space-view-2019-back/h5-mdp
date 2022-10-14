@@ -70,7 +70,7 @@
       dataTypeOptions.value = info;
     }
   }
-  // 获取数据类型可选
+  // 获取处理状态类型可选
   function setHandleStatusOptions() {
     handleStatusOptions.value = [
       {
