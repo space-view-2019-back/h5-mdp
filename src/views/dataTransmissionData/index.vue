@@ -6,7 +6,11 @@
       :handleStatusOptions="handleStatusOptions"
       id="data-transmission-select"
     />
-    <!-- <Table id="data-transmission-table" :style="{ height: getHeight }" /> -->
+    <Table
+      id="data-transmission-table"
+      :handleStatusOptions="handleStatusOptions"
+      :style="{ height: getHeight }"
+    />
   </div>
 </template>
 
@@ -17,11 +21,9 @@
   import type { attributeType } from '/@/hooks/core/useHeight';
   import Select from './components/Select.vue';
   import Table from './components/Table.vue';
+  import { useStatusOptions, OptionsType } from './hooks/index';
 
-  interface OptionsType {
-    label: string;
-    value: string;
-  }
+ 
   const dataTypeOptions = ref<OptionsType[]>([]);
   const satelliteOptions = ref<OptionsType[]>([]);
   const handleStatusOptions = ref<OptionsType[]>([]);
@@ -32,10 +34,12 @@
   });
 
   onBeforeMount(async () => {
-    setHandleStatusOptions();
     getSatelliteListAction();
     getFileTypeListAction();
+    // 数据状态类型
+    handleStatusOptions.value = useStatusOptions();
   });
+
 
   onMounted(async () => {
     const dataTransmission = await useGetElementHeight(
@@ -58,9 +62,7 @@
   async function getSatelliteListAction() {
     const { status, info } = await getSatelliteListApi();
     if (status) {
-      satelliteOptions.value = info.map((e) => {
-        return { label: e.cnName, value: e.id };
-      });
+      satelliteOptions.value = info.map((e) => ({ label: e.cnName, value: e.id }));
     }
   }
   // 获取数据类型可选
@@ -69,23 +71,6 @@
     if (status) {
       dataTypeOptions.value = info;
     }
-  }
-  // 获取数据类型可选
-  function setHandleStatusOptions() {
-    handleStatusOptions.value = [
-      {
-        label: '处理中',
-        value: '1',
-      },
-      {
-        label: '处理成功',
-        value: '2',
-      },
-      {
-        label: '处理失败',
-        value: '3',
-      },
-    ];
   }
 </script>
 

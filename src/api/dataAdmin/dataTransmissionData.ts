@@ -1,9 +1,16 @@
+import { useGlobSetting } from '/@/hooks/setting';
 import { baseHttp } from '/@/utils/http/axios';
 import {
+  getDataListApiParams,
+  getHandleRecordParams,
+  getDataTransInfoParams,
   BasicModel,
   getSatelliteListModel,
   getFileTypeListModel,
   getTotalModel,
+  getDataListApiModel,
+  getHandleRecordModal,
+  getDataTransInfoModal,
 } from './model/index';
 
 enum Api {
@@ -11,7 +18,15 @@ enum Api {
   getFileTypeList = '/data-process/taskData/getFileTypeList',
   getTotal = '/data-process/taskData/total',
   getList = '/data-process/taskData/list',
+  download = '/data-process/taskData/download',
+  getHandleRecord = '/data-process/taskData/getHandleRecord',
+  getDataTransInfo = '/data-process/taskData/getDataTransInfo',
 }
+
+const globSetting = useGlobSetting();
+
+// 文件下载
+export const downloadUrl = globSetting.devUrl + Api.download;
 
 // 获取卫星列表
 export const getSatelliteListApi = () =>
@@ -25,16 +40,49 @@ export const getFileTypeListApi = () =>
     url: Api.getFileTypeList,
   });
 
-// 任务数据统计
-export const getTotalApi = (params) =>
+/**
+ * 任务数据统计
+ * @param satelliteId? 卫星Id
+ */
+export const getTotalApi = (satelliteId: string) =>
   baseHttp.get<BasicModel<getTotalModel>>({
-    url: Api.getTotal,
-    params,
+    url: `${Api.getTotal}?satelliteId=${satelliteId}`,
   });
 
-// 任务数据列表查询
-export const getListApi = (data) =>
-  baseHttp.post<BasicModel<any>>({
+/**
+ * 任务数据列表查询
+ * @param satelliteId 卫星Id
+ * @param endTime 结束时间
+ * @param handleStatusList 处理状态
+ * @param parentId 上层ID
+ * @param startTime 开始时间
+ * @param type 数据类型
+ */
+export const getListApi = (data: getDataListApiParams) =>
+  baseHttp.post<BasicModel<getDataListApiModel>>({
     url: Api.getList,
+    data,
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+
+/**
+ * 获取处理记录
+ * @param dataId 数据Id
+ */
+export const getHandleRecord = (data: getHandleRecordParams) =>
+  baseHttp.post<BasicModel<getHandleRecordModal>>({
+    url: Api.getHandleRecord,
+    data,
+  });
+
+/**
+ * 获取数传任务信息
+ * @param periodNum 圈号
+ */
+export const getDataTransInfo = (data: getDataTransInfoParams) =>
+  baseHttp.post<BasicModel<getDataTransInfoModal>>({
+    url: Api.getDataTransInfo,
     data,
   });

@@ -1,90 +1,93 @@
 <template>
   <div class="auxiliary-table">
-    <!-- <Table /> -->
-
-    <vxe-grid ref="xGrid" class="my-grid88" v-bind="gridOptions">
-      <template #type="{ row }">
+    <vxe-table
+      ref="xTree1"
+      style="height: 95%"
+      max-height="95%"
+      stripe
+      align="center"
+      show-overflow
+      :row-config="{ keyField: 'id' }"
+      :column-config="{ resizable: true }"
+      :menu-config="gridOptions.tableMenu"
+      :tree-config="gridOptions.treeConfig"
+      :data="gridOptions.tableData"
+      @menu-click="contextMenuClickEvent"
+    >
+      <vxe-column  type="seq" width="150" title="序号" tree-node> </vxe-column>
+      <vxe-column field="type" title="数据类型" #default="{ row }" >
+        <Tag color="processing" v-if="row.status"> {{ row.type }} </Tag>
+      </vxe-column>
+      <vxe-column field="name" title="数据名称" #default="{ row }">
+        <div v-if="row.status"> {{ row.name }}</div>
+        <div class="noData" v-else>暂无数据</div>
+      </vxe-column>
+      <vxe-column field="size" title="数据大小" width="100" #default="{ row }">
         <div>
-          <Tag color="processing"> {{ getFileType(row.type) }} </Tag>
+          {{ getSize(row.size) }}
         </div>
-      </template>
-
-      <template #fileName="{ row }">
-        <div class="flex items-center">
-          <img style="width: 12px; height: 15px" v-if="row.type !== 5" src="src/assets/images/file.png" alt="" />
-          <img style="width: 15px; height: 15px" v-else src="src/assets/images/fileFolder.png" alt="" />
-          <div class="flex-1 ml-2">{{ row.fileName }}</div>
+      </vxe-column>
+      <vxe-column field="status" title="处理状态" #default="{ row }">
+        <HandleStatus
+          :className="getClass(row.status)"
+          :text="getStatus(row.status)"
+          :status="row.status"
+        />
+      </vxe-column>
+      <vxe-column field="periodNum" title="圈号"></vxe-column>
+      <vxe-column field="insertTime" title="数据入库时间"></vxe-column>
+      <vxe-column field="updateTime" title="处理更新时间"></vxe-column>
+      <vxe-column field="status2" title="数据操作" #default="{ row }">
+        <div v-if="row.status">
+          <Button type="link"> 处理</Button>
+          <Button type="link" @click="showDetailModel(row)"> 详情 </Button>
+          <Button type="link" @click="downloadFile(row)"> 下载 </Button>
         </div>
-      </template>
-
-      <template #fileSize="{ row }">
-        <div>
-          <div>{{ getSize(row.fileSize) }}</div>
-        </div>
-      </template>
-
-      <template #operation="{ row }">
-        <a-button type="link" @click="showDetailEvent(row)" v-if="row.type === 5">详情</a-button>
-        <a-button type="link" @click="downloadFile(row)">下载</a-button>
-      </template>
-    </vxe-grid>
+      </vxe-column>
+    </vxe-table>
 
     <div class="pagination">
       <Pagination size="small" :total="total" show-quick-jumper @change="pageChange" />
     </div>
 
     <FolderInfoModal
-      @register="register"
+      width="60%"
       :showCancelBtn="false"
       :showOkBtn="false"
-      :getFileType="getFileType"
-      :fileDetail="fileDetail"
-      :fileInfo="fileInfo"
-      width="60%"
       :minHeight="600"
+      :data="rowData"
+      :getFileType="getFileType"
+      :getStatus="getStatus"
+      @register="register"
     />
   </div>
 </template>
 
 <script setup lang="ts">
-  import { reactive, ref, nextTick, onMounted, onUnmounted, defineProps } from 'vue';
-  import { VxeGridProps, VxeGridInstance } from 'vxe-table';
-  import { Pagination, Tag } from 'ant-design-vue';
+  import { reactive, ref, onMounted, onUnmounted, defineProps } from 'vue';
+  import { Pagination, Tag, Button } from 'ant-design-vue';
+  import { VxeTableInstance, VxeTableEvents } from 'vxe-table';
   import { useModal } from '/@/components/Modal';
   import FolderInfoModal from './FolderInfoModal.vue';
-  import { downloadUrl, showDetailApi } from '/@/api/dataAdmin/auxiliaryData';
-  import EventBus from '/@/utils/eventbus';
+  import HandleStatus from './handleStatus.vue';
+  import { downloadUrl } from '/@/api/dataAdmin/dataTransmissionData';
+  import EventBus from '../../../utils/eventBus';
   import { getSize, download } from '/@/utils/index';
-  import { useTableOptions } from '../hooks/index';
+  import { useTableOptions, getClass } from '../hooks/index';
 
-  const props = defineProps(['srcSelect', 'typeSelect']);
-
-  const xGrid = ref<VxeGridInstance>();
+  const props = defineProps(['handleStatusOptions', 'typeSelect']);
   const [register, { openModal }] = useModal();
+  const gridOptions = reactive(useTableOptions() as any);
 
-  const gridOptions = reactive(useTableOptions() as VxeGridProps);
-
-  const fileDetail = ref([]);
-  const fileInfo = ref({});
-  const showDetailEvent = async (row: any) => {
-    const query = encodeURIComponent('dataId') + '=' + encodeURIComponent(row.id);
-    const res = await showDetailApi(query);
-    fileDetail.value = res.info;
-    fileInfo.value = row;
-    openModal(true);
-  };
-
-  // a.href = ; //file.url
+  // 下载文件
   const downloadFile = (row) => {
-    const url = `${downloadUrl}?idList=${row.id}`;
+    const url = `${downloadUrl}?dataId=${row.id}`;
     const fileName = `${row.id}.txt`;
-    console.log(url);
-    
     download(url, fileName);
   };
 
-  const total = ref(0);
   // 列表监听
+  const total = ref(0);
   onMounted(() => {
     EventBus.$on('changeList', (list) => {
       total.value = list.total;
@@ -94,30 +97,53 @@
   onUnmounted(() => {
     EventBus.$off('changeList');
   });
+  // 设置列表数据
+  const setList = (data) => {
+    gridOptions.tableData = data.map((item) => ({ ...item, hasChild: Boolean(item.id) }));
+  };
+
+  const getFileType = (type) => {
+    let item = props.handleStatusOptions.find((item) => item.value === String(type));
+    return typeof item === 'object' ? item.label : '';
+  };
+
+  const xTree1 = ref<VxeTableInstance>();
+
+  const contextMenuClickEvent: VxeTableEvents.MenuClick = ({ menu, row }) => {
+    const $table: any = xTree1.value;
+    switch (menu.code) {
+      case 'clearLoaded':
+        $table.clearTreeExpandLoaded(row);
+        break;
+      case 'reloadNodes':
+        $table.reloadTreeExpand(row);
+        break;
+      case 'expand':
+        $table.setTreeExpand(row, true);
+        break;
+      case 'contract':
+        $table.setTreeExpand(row, false);
+        break;
+    }
+  };
 
   // 分页改动
   const pageChange = (current, size) => {
     EventBus.$emit('pageChange', { current, size });
   };
 
-  const setList = (data) => {
-    nextTick(() => {
-      gridOptions.loading = true;
-      // 使用函数式加载
-      const $grid = xGrid.value;
-      if ($grid) {
-        $grid.loadData(data);
-      }
-      gridOptions.loading = false;
-    });
+  // 打开详情弹窗
+  const rowData = ref({});
+  const showDetailModel = (row) => {
+    console.log(row, 999);
+
+    rowData.value = row;
+    openModal(true);
   };
 
-  const getFileType = (type) => {
-    let item = props.typeSelect.find((item) => item.value === String(type));
-    if (item === -1) {
-      item = props.srcSelect.find((item) => item.value === String(type));
-    }
-    return typeof item === 'object' ? item.label : '';
+  // 获取状态
+  const getStatus = (status: number) => {
+    return (props.handleStatusOptions.find((item) => item.value == status) || {}).label;
   };
 </script>
 
@@ -137,6 +163,34 @@
       background-color: #fff;
       ::v-deep(.ant-pagination-next) {
         line-height: 22px;
+      }
+    }
+    ::v-deep(.vxe-table--body) {
+      .row--level-1,
+      .row--level-2,
+      .row--level-3,
+      .row--level-4,
+      .row--level-5,
+      .row--level-6,
+      .row--level-7 {
+        background-color: #fff;
+        td {
+          padding: 0;
+          height: 20px;
+        }
+      }
+      .processing {
+        color: #1890ff;
+      }
+      .success {
+        color: #1ac7a4;
+      }
+      .error {
+        color: #df2323;
+      }
+
+      .noData {
+        color: #ccc;
       }
     }
   }

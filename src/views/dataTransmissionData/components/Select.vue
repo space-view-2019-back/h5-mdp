@@ -45,14 +45,15 @@
 
 <script setup lang="ts">
   import moment from 'moment';
-  import { onMounted, ref, defineProps, nextTick, onUnmounted, watch } from 'vue';
+  import { ref, defineProps, nextTick, watch } from 'vue';
   import { RangePicker, Tooltip } from 'ant-design-vue';
   import { BasicForm } from '/@/components/Form';
   import { useForm } from '/@/components/Form/index';
+  import { useDataTransmission } from '/@/store/modules/dataTransmissionData';
   import { useSchemas } from '../hooks/index';
   import { plusDay } from '/@/utils/dateUtil';
   import { getTotalApi, getListApi } from '/@/api/dataAdmin/dataTransmissionData';
-  import EventBus from '/@/utils/eventbus';
+  import EventBus from '../../../utils/eventBus';
   import { RangePickerValue } from 'ant-design-vue/lib/date-picker/interface';
   const props = defineProps(['satelliteOptions', 'dataTypeOptions', 'handleStatusOptions']);
 
@@ -61,38 +62,46 @@
     size: number;
   }
 
+  // 获取数传任务详情
+  const dataTransmissionDetails = ref({
+    failSize: '0',
+    handleSize: '0',
+    receiveSize: '0',
+    successSize: '0',
+    waitSize: '0',
+  });
+
   // 表单数据监听
   const basicForm = ref<any>(null);
   const changeFrom = () => {
     nextTick(async () => {
+      const store  = useDataTransmission();
       const query = { ...page };
       const values = basicForm.value.getFieldsValue();
       let { satelliteId, type, times, handleStatusList } = values;
-      console.log(satelliteId);
-      console.log(values);
       // 更新本日数传接收情况
-      const { status, info } = await getTotalApi({
-        satelliteId,
-      });
+      const { status, info } = await getTotalApi(satelliteId);
       if (status) {
         dataTransmissionDetails.value = info;
       }
       // 更新table数据
-      query['satelliteId'] = satelliteId;
+      query['satelliteId'] = satelliteId || 1;
+      store.setSatelliteId(query['satelliteId']);
       query['type'] = type;
       if (Array.isArray(times) && times[1]) {
         query['startTime'] = moment(times[0]).format('yyyy-MM-DD HH:mm:ss');
         query['endTime'] = moment(times[1]).format('yyyy-MM-DD HH:mm:ss');
       }
       query['handleStatusList'] = handleStatusList;
-      console.log(query);
-      // const list = await getListApi(query);
-      // EventBus.$emit('changeList', list.info);
+      const list = await getListApi(query);
+      EventBus.$emit('changeList', list.info);
     });
   };
 
+  // 选项注册
   const schemas = useSchemas(changeFrom);
   const [register, { setProps }] = useForm({ schemas });
+  let timer;
   watch([() => props.satelliteOptions, () => props.dataTypeOptions], () => {
     schemas.forEach((e) => {
       if (e.field === 'satelliteId') {
@@ -103,8 +112,12 @@
         (e.componentProps as any).options = props.handleStatusOptions;
       }
     });
-    console.log(schemas);
     setProps({ schemas: [...schemas] });
+    basicForm.value.setFieldsValue({ satelliteId: props.satelliteOptions[2].value || '' })
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      changeFrom();
+    }, 300);
   });
 
   // 快捷选项
@@ -116,27 +129,11 @@
 
   // 分页触发
   let page: pageDataType = { size: 10, current: 1 };
-  onMounted(() => {
-    EventBus.$on('pageChange', (data: pageDataType) => {
-      page = data;
-      changeFrom();
-    });
-  });
-  onUnmounted(() => {
-    EventBus.$off('pageChange');
-  });
-
-  // 获取数传任务详情
-  const dataTransmissionDetails = ref({
-    failSize: '0',
-    handleSize: '0',
-    receiveSize: '0',
-    successSize: '0',
-    waitSize: '0',
-  });
-  onMounted(async () => {
+  EventBus.$on('pageChange', (data: pageDataType) => {
+    page = data;
     changeFrom();
   });
+
 </script>
 
 <style lang="less" scoped>

@@ -9,7 +9,6 @@ const router: AppRouteModule = {
   component: LAYOUT,
   redirect: '/setting/index',
   meta: {
-    hideChildrenInMenu: true,
     title: t('routes.setting.setting'),
     orderNo: 5,
   },
@@ -20,7 +19,14 @@ const router: AppRouteModule = {
       path: 'index',
       meta: {
         title: t('routes.setting.setting'),
-        hideMenu: true,
+      },
+    },
+    {
+      name: 'settingPage',
+      component: () => import('/@/views/sys/userManagement/index.vue'),
+      path: '/usermanagement',
+      meta: {
+        title: t('routes.setting.userManage'),
       },
     },
   ],

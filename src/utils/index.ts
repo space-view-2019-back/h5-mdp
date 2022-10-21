@@ -112,7 +112,9 @@ export const openNotification = (
 };
 
 // 返回文件
-export const getSize = (limit: number) => {
+export const getSize = (total: string) => {
+  const limit = Number(total);
+  if (!limit) return '';
   var size = '';
   if (limit < 0.1 * 1024) {
     //小于0.1KB，则转化成B

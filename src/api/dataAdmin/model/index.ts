@@ -39,10 +39,72 @@ export interface getFileTypeListModel {
   multiple: boolean;
   value: string;
 }
+
 export interface getTotalModel {
   failSize: string;
   handleSize: string;
   receiveSize: string;
   successSize: string;
   waitSize: string;
+}
+
+
+export interface getDataListApiParams {
+  satelliteId: string,
+  endTime?: string,
+  handleStatusList?: string,
+  parentId?: string,
+  startTime?: string,
+  type?: string,
+}
+export interface getDataListApiModel {
+  records: [
+    {
+      id: string;
+      insertTime: string;
+      periodNum: number;
+      satelliteId: string;
+      status: number;
+      type: string;
+      updateTime: string;
+      parentId: string;
+    },
+  ];
+  total: number;
+}
+
+export interface getHandleRecordParams {
+  dataId: string
+}
+
+interface HandleRecordItem {
+  children: {
+    label: string;
+    multiple: true;
+    value: string;
+    children: HandleRecordItem;
+  };
+}
+export interface getHandleRecordModal {
+  children: [
+    {
+      children: HandleRecordItem[];
+      label: string;
+      multiple: true;
+      value: string;
+    },
+  ];
+  label: string;
+  multiple: boolean;
+  value: string;
+}
+
+
+export interface getDataTransInfoParams {
+  periodNum: string
+}
+export interface getDataTransInfoModal {
+  taskType: string,
+  callUrl: string,
+  error: boolean
 }

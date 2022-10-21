@@ -1,6 +1,9 @@
 import moment from 'moment';
+import { VxeTablePropTypes } from 'vxe-table';
 import { FormSchema } from '/@/components/Form';
 import { plusDay } from '/@/utils/dateUtil';
+import { useDataTransmission } from '/@/store/modules/dataTransmissionData';
+import { getListApi } from '/@/api/dataAdmin/dataTransmissionData';
 
 export const useSchemas = (changeFrom: () => void): FormSchema[] => {
   const schemas: FormSchema[] = [
@@ -87,6 +90,44 @@ export const useSchemas = (changeFrom: () => void): FormSchema[] => {
 
 export const useTableOptions = () => {
   return {
+    treeConfig: {
+      lazy: true,
+      transform: true,
+      hasChild: 'hasChild',
+      loadMethod({ row }) {
+        // 异步加载子节点
+        return new Promise((resolve) => {
+          const store = useDataTransmission();
+          getListApi({ satelliteId: store.satelliteId, parentId: row.id }).then(res => {
+            const data =res.info.records.map(item => ({...item, hasChild: Boolean(item.id) }))
+            if (!res.info.records.length) {
+              row.hasChild = false;
+              resolve([]);
+            }
+            resolve(data);
+          })
+
+        });
+      },
+    } as VxeTablePropTypes.TreeConfig,
+    tableMenu: {
+      body: {
+        options: [
+          [
+            { code: 'clearLoaded', name: '清除加载状态', disabled: false },
+            { code: 'reloadNodes', name: '重新加载子节点', disabled: false },
+            { code: 'expand', name: '展开节点', disabled: false },
+            { code: 'contract', name: '收起节点', disabled: false },
+          ],
+        ],
+      },
+    },
+    tableData: [] as any[],
+  };
+};
+
+export const useDealWithHistoryTableOptions = () => {
+  return {
     stripe: true,
     showOverflow: true,
     loading: false,
@@ -101,44 +142,66 @@ export const useTableOptions = () => {
     columns: [
       { type: 'seq', width: 50, title: '序号', align: 'center' },
       {
-        field: 'srcType',
-        title: '数据来源',
+        field: 'type',
+        title: '处理类型',
+        width: 150,
+        showHeaderOverflow: true,
+        align: 'center',
+      },
+      {
+        field: 'name',
+        title: '处置配置',
+        width: 150,
         showHeaderOverflow: true,
         align: 'center',
       },
       {
         field: '',
-        title: '数据类型',
+        title: '处置状态',
         showHeaderOverflow: true,
         align: 'center',
-        slots: { default: 'type' },
+        slots: { default: 'status' },
       },
       {
         field: '',
-        title: '数据名称',
-        width: 250,
+        title: '处置人',
+        width: 150,
         showHeaderOverflow: true,
         align: 'center',
-        slots: { default: 'fileName' },
-      },
-      {
-        field: '',
-        title: '数据大小',
-        showHeaderOverflow: true,
-        align: 'center',
-        slots: { default: 'fileSize' },
-      },
-      { field: 'startTime', title: '起点时间', showHeaderOverflow: true, align: 'center' },
-      { field: 'endTime', title: '终点时间', showHeaderOverflow: true, align: 'center' },
-      { field: 'fileTime', title: '发布时间', showHeaderOverflow: true, align: 'center' },
-      { field: 'createTime', title: '下载时间', showHeaderOverflow: true, align: 'center' },
-      {
-        field: '',
-        title: '数据操作',
-        showHeaderOverflow: true,
-        align: 'center',
-        slots: { default: 'operation' },
+        slots: { default: 'disposer' },
       },
     ],
   };
 };
+
+interface OptionsType {
+  label: string;
+  value: string;
+}
+export const useStatusOptions = (): OptionsType[] =>{
+  return  [
+    {
+      label: '处理中',
+      value: '1',
+    },
+    {
+      label: '处理成功',
+      value: '2',
+    },
+    {
+      label: '处理失败',
+      value: '3',
+    },
+  ];
+}
+
+  // 获取类名
+  export const getClass = (status: number): string => {
+    if (!status) return '';
+    const className = {
+      1: 'processing',
+      2: 'success',
+      3: 'error',
+    };
+    return className[`${status}`];
+  };
