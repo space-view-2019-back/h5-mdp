@@ -13,7 +13,6 @@
   import { Map, TileLayer, LatLng } from 'leaflet';
   import 'leaflet/dist/leaflet.css';
   import { useDataStore } from '/@/store/modules/productManagement';
-
   const dataStore = useDataStore();
   let map: Map | null = null;
   const lng = ref<string>('');
@@ -41,6 +40,14 @@
     dataStore.setMap(map);
   };
 
+  // 初始化canvas图层
+  const initMarkersCanvas = () => {
+    let markersCanvas = new L.MarkersCanvas();
+    markersCanvas.addTo(map);
+    markersCanvas.clear();
+    dataStore.setMarkersCanvas(markersCanvas);
+  };
+
   //获取经纬度
   function getLonlat() {
     map?.on('mousemove', (e: { latlng: LatLng }) => {
@@ -52,6 +59,7 @@
   }
   onMounted(() => {
     initMap();
+    initMarkersCanvas();
   });
 </script>
 

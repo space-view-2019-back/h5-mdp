@@ -93,6 +93,12 @@ declare global {
       [elem: string]: any;
     }
   }
+
+  declare interface OptionsType {
+    value: string | number;
+    label: string;
+    multiple?: boolean;
+  }
 }
 
 declare module 'vue' {

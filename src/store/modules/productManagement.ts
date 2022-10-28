@@ -11,7 +11,8 @@ interface UserState {
   jsonLayerObjs: {
     [key: string]: GeoJSON;
   };
-  map: Map | null;
+  map: Nullable<Map>;
+  markersCanvas: any, //海量点图层
   wmsLayers: {
     [key: string]: TileLayer.WMS;
   };
@@ -25,6 +26,7 @@ export const useDataStore = defineStore({
     jsonLayerObjs: {}, //添加到leaflet中的影像轮廓图层对象
     checkedJsonLayerObjs: {}, //添加到leaflet中的影像轮廓图层对象
     map: null, //leaflet地图实例
+    markersCanvas: null, //海量点图层
     wmsLayers: {}, //wms图层
   }),
   getters: {
@@ -69,6 +71,9 @@ export const useDataStore = defineStore({
     },
     setMap(value: Map) {
       this.map = value;
+    },
+    setMarkersCanvas(value: any) {
+      this.markersCanvas = value;
     },
   },
 });
