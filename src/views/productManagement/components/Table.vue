@@ -11,15 +11,25 @@
 
       <template #fileName="{ row }">
         <div class="flex items-center">
-          <img style="width: 12px; height: 15px" v-if="row.type !== 5" src="src/assets/images/file.png" alt="" />
-          <img style="width: 15px; height: 15px" v-else src="src/assets/images/fileFolder.png" alt="" />
+          <img
+            style="width: 12px; height: 15px"
+            v-if="row.type !== 5"
+            src="src/assets/images/file.png"
+            alt=""
+          />
+          <img
+            style="width: 15px; height: 15px"
+            v-else
+            src="src/assets/images/fileFolder.png"
+            alt=""
+          />
           <div class="flex-1 ml-2">{{ row.fileName }}</div>
         </div>
       </template>
 
       <template #fileSize="{ row }">
         <div>
-          <div>{{ getSize(row.fileSize) }}</div>
+          <div>{{ row.fileSize ? getSize(row.fileSize) : 0 }}</div>
         </div>
       </template>
 
@@ -79,7 +89,7 @@
     const url = `${downloadUrl}?idList=${row.id}`;
     const fileName = `${row.id}.txt`;
     console.log(url);
-    
+
     download(url, fileName);
   };
 

@@ -107,7 +107,7 @@
           </div>
           <div class="item"
             >产品大小：
-            {{ getProductSize(props.productDetail.size) }}
+            <!-- {{ getProductSize(props.productDetail.size) }} -->
           </div>
           <div class="item-textarea"
             ><span>产品备注：</span>
@@ -195,6 +195,7 @@
   };
   //获取文件大小
   const getProductSize = (size?: number) => {
+    console.log(size)
     if (!size) return '未知';
     return getSize(size);
   };
