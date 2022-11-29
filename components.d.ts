@@ -56,8 +56,6 @@ declare module '@vue/runtime-core' {
     EditableCell: typeof import('./src/components/Table/src/components/editable/EditableCell.vue')['default']
     Editor: typeof import('./src/components/Tinymce/src/Editor.vue')['default']
     EditTableHeaderIcon: typeof import('./src/components/Table/src/components/EditTableHeaderIcon.vue')['default']
-    ElButton: typeof import('element-plus/es')['ElButton']
-    ElCascader: typeof import('element-plus/es')['ElCascader']
     ExportExcelModal: typeof import('./src/components/Excel/src/ExportExcelModal.vue')['default']
     FileList: typeof import('./src/components/Upload/src/FileList.vue')['default']
     FlowChart: typeof import('./src/components/FlowChart/src/FlowChart.vue')['default']
