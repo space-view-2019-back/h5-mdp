@@ -53,7 +53,7 @@
   import { useModal } from '/@/components/Modal';
   import FolderInfoModal from './FolderInfoModal.vue';
   import { downloadUrl, showDetailApi } from '/@/api/dataAdmin/auxiliaryData';
-  import EventBus from '/@/utils/eventbus';
+  import EventBus from '../../../utils/eventBus';
   import { getSize, download } from '/@/utils/index';
   import { useTableOptions } from '../hooks/index';
 

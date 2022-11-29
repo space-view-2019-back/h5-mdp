@@ -40,7 +40,7 @@
   import { useSchemas } from '../hooks/index';
   import { plusDay } from '/@/utils/dateUtil';
   import { fileTotalApi, getListApi } from '/@/api/dataAdmin/auxiliaryData';
-  import EventBus from '/@/utils/eventbus';
+  import EventBus from '../../../utils/eventBus';
 
   const props = defineProps(['srcSelect', 'typeSelect']);
 

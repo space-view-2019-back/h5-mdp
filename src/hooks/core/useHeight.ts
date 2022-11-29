@@ -1,6 +1,6 @@
 import { Ref, ref } from 'vue';
 
-interface attributeType {
+export interface attributeType {
   height: Ref;
   width: Ref;
 }

@@ -264,9 +264,9 @@ function baseHttpAxios(opt?: Partial<CreateAxiosOptions>) {
         // 基础接口地址
         baseURL: globSetting.devUrl,
 
-        headers: { 'Content-Type': ContentTypeEnum.JSON },
+        // headers: { 'Content-Type': ContentTypeEnum.JSON },
         // 如果是form-data格式
-        // headers: { 'Content-Type': ContentTypeEnum.FORM_URLENCODED },
+        headers: { 'Content-Type': ContentTypeEnum.FORM_URLENCODED },
         // 数据处理方式
         transform,
         // 配置项，下面的选项都可以在独立的接口请求中覆盖
