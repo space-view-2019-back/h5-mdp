@@ -58,6 +58,8 @@ declare module '@vue/runtime-core' {
     EditableCell: typeof import('./src/components/Table/src/components/editable/EditableCell.vue')['default']
     Editor: typeof import('./src/components/Tinymce/src/Editor.vue')['default']
     EditTableHeaderIcon: typeof import('./src/components/Table/src/components/EditTableHeaderIcon.vue')['default']
+    ElAvatar: typeof import('element-plus/es')['ElAvatar']
+    ElCascader: typeof import('element-plus/es')['ElCascader']
     ExportExcelModal: typeof import('./src/components/Excel/src/ExportExcelModal.vue')['default']
     FileList: typeof import('./src/components/Upload/src/FileList.vue')['default']
     FlowChart: typeof import('./src/components/FlowChart/src/FlowChart.vue')['default']
@@ -118,5 +120,8 @@ declare module '@vue/runtime-core' {
     UploadPreviewModal: typeof import('./src/components/Upload/src/UploadPreviewModal.vue')['default']
     VirtualScroll: typeof import('./src/components/VirtualScroll/src/VirtualScroll.vue')['default']
     WebSocket: typeof import('./src/components/websocket/WebSocket.vue')['default']
+  }
+  export interface ComponentCustomProperties {
+    vLoading: typeof import('element-plus/es')['ElLoadingDirective']
   }
 }
