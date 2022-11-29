@@ -3,12 +3,12 @@ import { store } from '/@/store';
 
 
 interface AppState {
-  satelliteId?: number;
+  satelliteId: string;
 }
 export const useDataTransmission = defineStore({
-  id: 'app11111111111111',
+  id: '111',
   state: (): AppState => ({
-    satelliteId: 111,
+    satelliteId: '111',
   }),
   getters: {
     getSatelliteId(): number {
@@ -16,7 +16,7 @@ export const useDataTransmission = defineStore({
     },
   },
   actions: {
-    setSatelliteId(mode: number): void {
+    setSatelliteId(mode: string): void {
       this.satelliteId = mode;
     },
   },

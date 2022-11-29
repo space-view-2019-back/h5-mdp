@@ -2,7 +2,7 @@
   <div class="box">
     <Leaflet class="Leaflet" />
 
-    <!-- <Earth class="Earth" /> -->
+    <Earth class="Earth" />
   </div>
 </template>
 
@@ -19,7 +19,6 @@
     height: 100%;
     .Earth,
     .Leaflet {
-      flex: 1;
       height: 100%;
     }
   }

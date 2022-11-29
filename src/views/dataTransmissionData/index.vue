@@ -60,15 +60,15 @@
 
   // 获取卫星可选列表
   async function getSatelliteListAction() {
-    const { status, info } = await getSatelliteListApi();
-    if (status) {
+    const { success, info } = await getSatelliteListApi();
+    if (success) { 
       satelliteOptions.value = info.map((e) => ({ label: e.cnName, value: e.id }));
     }
   }
   // 获取数据类型可选
   async function getFileTypeListAction() {
-    const { status, info } = await getFileTypeListApi();
-    if (status) {
+    const { success, info } = await getFileTypeListApi();
+    if (success) {
       dataTypeOptions.value = info;
     }
   }

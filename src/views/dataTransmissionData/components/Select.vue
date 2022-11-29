@@ -55,6 +55,7 @@
   import { getTotalApi, getListApi } from '/@/api/dataAdmin/dataTransmissionData';
   import EventBus from '../../../utils/eventBus';
   import { RangePickerValue } from 'ant-design-vue/lib/date-picker/interface';
+
   const props = defineProps(['satelliteOptions', 'dataTypeOptions', 'handleStatusOptions']);
 
   interface pageDataType {
@@ -113,7 +114,7 @@
       }
     });
     setProps({ schemas: [...schemas] });
-    basicForm.value.setFieldsValue({ satelliteId: props.satelliteOptions[2].value || '' })
+    basicForm.value.setFieldsValue({ satelliteId: props.satelliteOptions[0]?.value || '' })
     clearTimeout(timer);
     timer = setTimeout(() => {
       changeFrom();

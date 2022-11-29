@@ -102,6 +102,7 @@ export interface getHandleRecordModal {
 
 export interface getDataTransInfoParams {
   periodNum: string
+  satelliteId: string
 }
 export interface getDataTransInfoModal {
   taskType: string,

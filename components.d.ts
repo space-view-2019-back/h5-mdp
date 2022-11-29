@@ -40,8 +40,10 @@ declare module '@vue/runtime-core' {
     CollapseHeader: typeof import('./src/components/Container/src/collapse/CollapseHeader.vue')['default']
     CollapseTransition: typeof import('./src/components/Transition/src/CollapseTransition.vue')['default']
     ColumnSetting: typeof import('./src/components/Table/src/components/settings/ColumnSetting.vue')['default']
+    CommonVxeTable: typeof import('./src/components/CommonVxeTable/index.vue')['default']
     ContextMenu: typeof import('./src/components/ContextMenu/src/ContextMenu.vue')['default']
     CopperModal: typeof import('./src/components/Cropper/src/CopperModal.vue')['default']
+    CornerButton: typeof import('./src/components/CornerButton/index.vue')['default']
     CountButton: typeof import('./src/components/CountDown/src/CountButton.vue')['default']
     CountdownInput: typeof import('./src/components/CountDown/src/CountdownInput.vue')['default']
     CountTo: typeof import('./src/components/CountTo/src/CountTo.vue')['default']
@@ -116,8 +118,5 @@ declare module '@vue/runtime-core' {
     UploadPreviewModal: typeof import('./src/components/Upload/src/UploadPreviewModal.vue')['default']
     VirtualScroll: typeof import('./src/components/VirtualScroll/src/VirtualScroll.vue')['default']
     WebSocket: typeof import('./src/components/websocket/WebSocket.vue')['default']
-  }
-  export interface ComponentCustomProperties {
-    vLoading: typeof import('element-plus/es')['ElLoadingDirective']
   }
 }

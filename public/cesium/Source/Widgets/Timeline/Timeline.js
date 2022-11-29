@@ -99,6 +99,7 @@ const timelineMonthNames = [
  * @param {Clock} clock The clock to use.
  */
 function Timeline(container, clock) {
+  console.log(clock, 'clock');
   //>>includeStart('debug', pragmas.debug);
   if (!defined(container)) {
     throw new DeveloperError("container is required.");
