@@ -31,7 +31,7 @@ export const useSchemas = (changeFrom: () => void): FormSchema[] => {
       label: '数据类型：',
       labelWidth: 80,
       colProps: {
-        span: 4,
+        span: 5,
         style: {
           marginLeft: '6px',
         },

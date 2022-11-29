@@ -14,13 +14,13 @@ import {
 } from './model/index';
 
 enum Api {
-  getSatelliteList = '/data-process/taskData/getSatelliteList',
-  getFileTypeList = '/data-process/taskData/getFileTypeList',
-  getTotal = '/data-process/taskData/total',
-  getList = '/data-process/taskData/list',
-  download = '/data-process/taskData/download',
-  getHandleRecord = '/data-process/taskData/getHandleRecord',
-  getDataTransInfo = '/data-process/taskData/getDataTransInfo',
+  getSatelliteList = '/data-manage/taskData/getSatelliteList',
+  getFileTypeList = '/data-manage/taskData/getFileTypeList',
+  getTotal = '/data-manage/taskData/total',
+  getList = '/data-manage/taskData/list',
+  download = '/data-manage/taskData/download',
+  getHandleRecord = '/data-manage/taskData/getHandleRecord',
+  getDataTransInfo = '/data-manage/taskData/getDataTransInfo',
 }
 
 const globSetting = useGlobSetting();
@@ -80,6 +80,7 @@ export const getHandleRecord = (data: getHandleRecordParams) =>
 /**
  * 获取数传任务信息
  * @param periodNum 圈号
+ * @param satelliteId 卫星ID
  */
 export const getDataTransInfo = (data: getDataTransInfoParams) =>
   baseHttp.post<BasicModel<getDataTransInfoModal>>({

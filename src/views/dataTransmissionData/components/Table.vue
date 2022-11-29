@@ -39,7 +39,7 @@
       <vxe-column field="updateTime" title="处理更新时间"></vxe-column>
       <vxe-column field="status2" title="数据操作" #default="{ row }">
         <div v-if="row.status">
-          <Button type="link"> 处理</Button>
+          <Button type="link" @click="openHandleModal"> 处理</Button>
           <Button type="link" @click="showDetailModel(row)"> 详情 </Button>
           <Button type="link" @click="downloadFile(row)"> 下载 </Button>
         </div>
@@ -60,6 +60,10 @@
       :getStatus="getStatus"
       @register="register"
     />
+
+
+    <!-- 数据处理弹窗 -->
+    <HandleModal  width="30%" @register="HandleModalRegister" />
   </div>
 </template>
 
@@ -69,6 +73,7 @@
   import { VxeTableInstance, VxeTableEvents } from 'vxe-table';
   import { useModal } from '/@/components/Modal';
   import FolderInfoModal from './FolderInfoModal.vue';
+  import HandleModal from "./handleModal.vue";
   import HandleStatus from './handleStatus.vue';
   import { downloadUrl } from '/@/api/dataAdmin/dataTransmissionData';
   import EventBus from '../../../utils/eventBus';
@@ -77,6 +82,7 @@
 
   const props = defineProps(['handleStatusOptions', 'typeSelect']);
   const [register, { openModal }] = useModal();
+  const [HandleModalRegister, { openModal: handleModalOpen }] = useModal();
   const gridOptions = reactive(useTableOptions() as any);
 
   // 下载文件
@@ -140,6 +146,11 @@
     rowData.value = row;
     openModal(true);
   };
+
+  // 打开处理弹窗
+  const openHandleModal = () => {
+    handleModalOpen();
+  }
 
   // 获取状态
   const getStatus = (status: number) => {

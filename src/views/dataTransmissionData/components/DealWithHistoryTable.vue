@@ -3,33 +3,13 @@
     <!-- <Table /> -->
 
     <vxe-grid ref="xGrid" class="my-grid88" v-bind="gridOptions"   :row-config="{height: 100}"  max-height="300">
-
-      <template #fileName="{ row }">
-        <div class="flex items-center">
-          <img
-            style="width: 12px; height: 15px"
-            v-if="row.type !== 5"
-            src="src/assets/images/file.png"
-            alt=""
-          />
-          <img
-            style="width: 15px; height: 15px"
-            v-else
-            src="src/assets/images/fileFolder.png"
-            alt=""
-          />
-          <div class="flex-1 ml-2">{{ row.fileName }}</div>
-        </div>
-      </template>
-
       <template #status="{ row }">
         <div>
-          <DealWithStatus :data="row.taskLogList[0]" />
+          <DealWithStatus :data="row.taskLogList" />
         </div>
       </template>
 
       <template #operation="{ row }">
-        <!-- <a-button type="link" @click="showDetailEvent(row)" v-if="row.type === 5">详情</a-button> -->
         <a-button type="link" @click="showDetailEvent(row)" >详情</a-button>
         <a-button type="link" @click="downloadFile(row)">下载</a-button>
       </template>
@@ -39,11 +19,11 @@
 </template>
 
 <script setup lang="ts">
-  import { reactive, ref, nextTick, onMounted, onUnmounted, defineProps, watch } from 'vue';
+  import { reactive, ref, nextTick, onUnmounted, defineProps, watch } from 'vue';
   import { VxeGridProps, VxeGridInstance } from 'vxe-table';
   import { useModal } from '/@/components/Modal';
   import DealWithStatus from './DealWithStatus.vue'
-  import { downloadUrl } from '/@/api/dataAdmin/auxiliaryData';
+  import { downloadUrl } from '/@/api/dataAdmin/dataTransmissionData';
   import EventBus from '../../../utils/eventBus';
   import { download } from '/@/utils/index';
   import { useDealWithHistoryTableOptions } from '../hooks/index';

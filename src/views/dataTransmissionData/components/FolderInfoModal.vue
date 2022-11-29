@@ -10,11 +10,11 @@
             <div class="item">类型： <Tag color="processing">{{ props.data.type }}</Tag></div>
             <div class="item center">名称：{{ props.data.name }}
             </div>
-            <div class="item">大小：12.2GB{{ props.data.fileNum }}</div>
+            <div class="item">大小：{{ getSize(props.data.size) }}</div>
           </div>
 
           <div class="row">
-            <div class="item">位置：{{ getSize(props.data.fileSize) }}</div>
+            <div class="item">位置：</div>
             <div class="item center">路径：{{ props.data.ftpPath }}
             </div>
             <div class="item">状态：
@@ -32,13 +32,13 @@
       <div class="missionInfo">
         <div class="title">任务信息</div>
         <div class="content" v-if="!transInfo.error">
-          <div class="item">类型：<Tag color="processing">{{ props.data.fileName }}</Tag></div>
+          <div class="item">类型：<Tag color="processing">{{ transInfo.taskType }}</Tag></div>
           <div class="item">代号：{{ getFileType(props.data.type) }}</div>
-          <div class="item">大小：12.2GB{{ props.data.fileNum }}</div>
+          <div class="item">大小：12.2GB{{ getSize(props.data.fileSize) }}</div>
           <div class="item">地面站：{{ getSize(props.data.fileSize) }}</div>
-          <div class="item">描述：{{ props.data.startTime }}</div>
-          <div class="item">预计开始时间：{{ props.data.endTime }}</div>
-          <div class="item">预计结束时间：{{ props.data.fileTime }}</div>
+          <div class="item">描述：{{ props.data.name }}</div>
+          <div class="item">预计开始时间：{{ props.data.dataStartTime }}</div>
+          <div class="item">预计结束时间：{{ props.data.dataEndTime }}</div>
           <div class="item">实际结束时间：{{ props.data.srcType }}</div>
         </div>
         <div class="content" v-else>
@@ -67,9 +67,12 @@
   import { BasicModal } from '/@/components/Modal';
   import HandleStatus from './handleStatus.vue'
   import DealWithHistoryTable from './DealWithHistoryTable.vue'
+  import { useDataTransmission } from '/@/store/modules/dataTransmissionData';
   import {  getClass } from '../hooks/index';
   import { getSize } from '/@/utils/index';
 
+
+  const store  = useDataTransmission();
   const props = defineProps({
     getFileType: {
       type: Function,
@@ -94,11 +97,13 @@
   const handleRecord = ref()
   const transInfo = ref<getDataTransInfoModal>({ taskType: '', error: true, callUrl: '' });
   watch([() => props.data], async () => {
-    const res = await getHandleRecord({ dataId: '1580443932230348802' });
+    const res = await getHandleRecord({ dataId: props.data.id });
     handleRecord.value = res.info;
     
     // transInfo.value = await getDataTransInfo({ periodNum: props.data.periodNum  });
-    const dataTransRes = await getDataTransInfo({ periodNum: '1111'  });
+    const dataTransRes = await getDataTransInfo({ periodNum: props.data.periodNum, satelliteId: store.satelliteId  });
+    console.log(dataTransRes, 'dataTransRes ---');
+    
     transInfo.value = dataTransRes.info;
   })
 

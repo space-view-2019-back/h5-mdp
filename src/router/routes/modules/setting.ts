@@ -22,7 +22,7 @@ const router: AppRouteModule = {
       },
     },
     {
-      name: 'settingPage',
+      name: 'usermanagement',
       component: () => import('/@/views/sys/userManagement/index.vue'),
       path: '/usermanagement',
       meta: {
