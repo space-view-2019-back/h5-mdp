@@ -32,6 +32,15 @@ const router: AppRouteModule = {
         title: t('routes.dataAdmin.dataTransmissionData'),
       },
     },
+    {
+      path: 'productManagement',
+      name: 'productManagement',
+      component: () => import('/@/views/productManagement/index.vue'),
+      meta: {
+        orderNo: 2,
+        title: t('routes.dataAdmin.productManagement'),
+      },
+    },
   ],
 };
 
