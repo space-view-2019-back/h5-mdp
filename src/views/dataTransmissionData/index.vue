@@ -72,6 +72,7 @@
       dataTypeOptions.value = info;
     }
   }
+
 </script>
 
 <style lang="less" scoped>
