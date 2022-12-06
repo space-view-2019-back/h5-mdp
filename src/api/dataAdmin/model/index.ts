@@ -1,3 +1,5 @@
+import { type } from 'os';
+
 export interface GetAccountInfoModel {
   info: {
     size: number;
@@ -46,16 +48,18 @@ export interface getTotalModel {
   receiveSize: string;
   successSize: string;
   waitSize: string;
+  waitReceiveSize: string;
 }
 
-
 export interface getDataListApiParams {
-  satelliteId: string,
-  endTime?: string,
-  handleStatusList?: string,
-  parentId?: string,
-  startTime?: string,
-  type?: string,
+  satelliteId?: string;
+  endTime?: string;
+  handleStatusList?: string;
+  parentId?: string;
+  startTime?: string;
+  type?: string;
+  current?: number;
+  size?: number;
 }
 export interface getDataListApiModel {
   records: [
@@ -74,7 +78,7 @@ export interface getDataListApiModel {
 }
 
 export interface getHandleRecordParams {
-  dataId: string
+  dataId: string;
 }
 
 interface HandleRecordItem {
@@ -99,15 +103,14 @@ export interface getHandleRecordModal {
   value: string;
 }
 
-
 export interface getDataTransInfoParams {
-  periodNum: string
-  satelliteId: string
+  periodNum: string;
+  satelliteId: string;
 }
 export interface getDataTransInfoModal {
-  taskType: string,
-  callUrl: string,
-  error: boolean
+  taskType: string;
+  callUrl: string;
+  error: boolean;
 }
 export interface getProductDataListModel {
   records: Record[];
@@ -181,3 +184,36 @@ export interface getProductDataDetailModel {
   type: string;
   updateTime: string;
 }
+
+export type LogList = {
+  id: string;
+  taskDataId: string;
+  insertTime: string;
+  description: string;
+  status: number;
+  groupId: string;
+  operInfo: string;
+};
+export type DTLList = {
+  id: string;
+  name: string;
+  size: string;
+  type: string;
+  dataType: number;
+  filePath: string;
+  insertTime: string;
+  updateTime: string;
+  status: number;
+  storageType: number;
+  periodNum: number;
+  satelliteId: string;
+  parentId: string;
+  groupId: string;
+  dataStartTime: string;
+  dataEndTime: string;
+};
+
+export type getHandleRecordDetailModal = {
+  logList: LogList[];
+  dtlList: DTLList[];
+};

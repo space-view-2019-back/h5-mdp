@@ -2,63 +2,85 @@
   <div class="auxiliary-table">
     <!-- <Table /> -->
 
-    <vxe-grid ref="xGrid" class="my-grid88" v-bind="gridOptions"   :row-config="{height: 100}"  max-height="300">
+    <vxe-grid
+      ref="xGrid"
+      class="my-grid88"
+      v-bind="gridOptions"
+      :row-config="{ height: 100 }"
+      max-height="300"
+    >
       <template #status="{ row }">
         <div>
-          <DealWithStatus :data="row.taskLogList" />
+          <DealWithStatus :data="row.taskLogList" @showInfo="showDealWithStatusInfo" />
         </div>
       </template>
 
-      <template #operation="{ row }">
-        <a-button type="link" @click="showDetailEvent(row)" >详情</a-button>
-        <a-button type="link" @click="downloadFile(row)">下载</a-button>
+      <template #configure="{ row }">
+        <div> <Tag color="blue" class="tag" @click="showSettingInfo">查看配置</Tag> </div>
       </template>
     </vxe-grid>
 
+    <!-- 查看配置 -->
+    <Setting @register="SettingRegister" :showOkBtn="false"  cancelText="关闭" />
+    <!-- 查看详情 -->
+    <HandleRecordDetailModal
+      @register="HandleRecordDetail"
+      :data="infoData"
+      width="60%"
+      :minHeight="300"
+      @ok="openHandleRecordDetail(false)"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
   import { reactive, ref, nextTick, onUnmounted, defineProps, watch } from 'vue';
+  import { Tag } from 'ant-design-vue';
   import { VxeGridProps, VxeGridInstance } from 'vxe-table';
   import { useModal } from '/@/components/Modal';
-  import DealWithStatus from './DealWithStatus.vue'
-  import { downloadUrl } from '/@/api/dataAdmin/dataTransmissionData';
-  import EventBus from '../../../utils/eventBus';
-  import { download } from '/@/utils/index';
+  import DealWithStatus from './DealWithStatus.vue';
+  import { getHandleRecordDetail } from '/@/api/dataAdmin/dataTransmissionData';
+  import EventBus from '/@/utils/eventBus';
   import { useDealWithHistoryTableOptions } from '../hooks/index';
+  import Setting from './Setting.vue';
+  import HandleRecordDetailModal from './HandleRecordDetailModal.vue';
 
   const props = defineProps({
     data: {
       type: Array,
-      default: () => []
-    }
+      default: () => [],
+    },
   });
 
   const xGrid = ref<VxeGridInstance>();
-  const [register, { openModal }] = useModal();
+
+  const [SettingRegister, { openModal: openSettingRegister }] = useModal();
+  const [HandleRecordDetail, { openModal: openHandleRecordDetail }] = useModal();
 
   const gridOptions = reactive(useDealWithHistoryTableOptions() as VxeGridProps);
 
-  const showDetailEvent = async (row: any) => {
-    openModal(true);
+  const infoData = ref();
+  const showDealWithStatusInfo = async (id: string) => {
+    const { info, success } = await getHandleRecordDetail(id);
+    if (success) {
+      infoData.value = info;
+      console.log(info);
+      openHandleRecordDetail();
+    }
   };
 
-  // a.href = ; //file.url
-  const downloadFile = (row) => {
-    const url = `${downloadUrl}?idList=${row.id}`;
-    const fileName = `${row.id}.txt`;
-    download(url, fileName);
+  // 查看详情
+  const showSettingInfo = () => {
+    openSettingRegister();
   };
 
-  watch([() => props.data],() => {
+  watch([() => props.data], () => {
     setList();
-  })
+  });
 
   onUnmounted(() => {
     EventBus.$off('changeList');
   });
-
 
   const setList = () => {
     nextTick(() => {
@@ -71,7 +93,6 @@
       gridOptions.loading = false;
     });
   };
-
 </script>
 
 <style lang="less" scoped>
@@ -86,5 +107,9 @@
       padding: 0;
     }
 
+    .tag {
+      cursor: pointer;
+      user-select: none;
+    }
   }
 </style>

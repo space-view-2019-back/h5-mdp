@@ -10,28 +10,34 @@
         <span v-if="item.status === 2"><Icon icon="ant-design:check-outlined" /></span>
         <span v-else>{{ index + 1 }}</span>
       </div>
-      <div class="text">{{ item.description }}</div>
+      <div class="text" @click="showInfo(item)">{{ item.description }}</div>
       <div class="time">{{ item.insertTime }}</div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-  import { defineProps, PropType } from 'vue';
-  import Icon from '/@/components/Icon'
+  import { defineProps, PropType, defineEmits } from 'vue';
+  import Icon from '/@/components/Icon';
 
   interface Row {
-    status: number,
-    description: string,
-    insertTime: string,
-  } 
+    status: number;
+    description: string;
+    insertTime: string;
+  }
 
   const props = defineProps({
     data: {
-      type: (Array as PropType<Row[]>),
+      type: Array as PropType<Row[]>,
       default: () => [],
     },
   });
+
+  const Emits = defineEmits(['showInfo']);
+
+  const showInfo = async (item: any) => {
+    Emits('showInfo', item.taskDataId);
+  };
 
   const className = {
     1: 'processing',
@@ -48,6 +54,8 @@
     height: 100px;
     border-left: 1px solid #f5f5f5;
     border-right: 1px solid #f5f5f5;
+    user-select: none;
+    white-space: nowrap;
     .time-item {
       padding-top: 8px;
       display: inline-block;
@@ -55,6 +63,9 @@
       text-align: center;
       div {
         margin-bottom: 5px;
+      }
+      .text {
+        cursor: pointer;
       }
 
       .step {
@@ -91,15 +102,15 @@
   .processing {
     @color: #1890ff;
     color: @color;
-    .step  {
+    .step {
       color: #fff !important;
       background-color: @color;
     }
   }
   .success {
     @color: #1ac7a4;
-    color:  @color;
-    .step  {
+    color: @color;
+    .step {
       color: #fff !important;
       background-color: @color;
     }

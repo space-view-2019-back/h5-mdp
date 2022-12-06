@@ -19,6 +19,7 @@ export const useSchemas = (changeFrom: () => void): FormSchema[] => {
       componentProps: {
         placeholder: '请选择卫星',
         maxTagTextLength: 4,
+        allowClear: false,
         options: [],
         onChange: () => {
           changeFrom();
@@ -90,26 +91,28 @@ export const useSchemas = (changeFrom: () => void): FormSchema[] => {
 
 export const useTableOptions = () => {
   return {
-    treeConfig: {
-      lazy: true,
-      transform: true,
-      hasChild: 'hasChild',
-      loadMethod({ row }) {
-        // 异步加载子节点
-        return new Promise((resolve) => {
-          const store = useDataTransmission();
-          getListApi({ satelliteId: store.satelliteId, parentId: row.id }).then(res => {
-            const data =res.info.records.map(item => ({...item, hasChild: Boolean(item.id) }))
-            if (!res.info.records.length) {
-              row.hasChild = false;
-              resolve([]);
-            }
-            resolve(data);
-          })
+    // treeConfig: {
+    //   lazy: true,
+    //   transform: true,
+    //   parentField: 'parentId',
+    //   rowField: 'id',
+    //   // hasChild: 'hasChild',
+    //   // loadMethod({ row }) {
+    //   //   // 异步加载子节点
+    //   //   // return new Promise((resolve) => {
+    //   //   //   const store = useDataTransmission();
+    //   //   //   getListApi({ satelliteId: store.satelliteId, parentId: row.id }).then(res => {
+    //   //   //     const data =res.info.records.map(item => ({...item, hasChild: Boolean(item.id) }))
+    //   //   //     if (!res.info.records.length) {
+    //   //   //       row.hasChild = false;
+    //   //   //       resolve([]);
+    //   //   //     }
+    //   //   //     resolve(data);
+    //   //   //   })
 
-        });
-      },
-    } as VxeTablePropTypes.TreeConfig,
+    //   //   // });
+    //   // },
+    // } as VxeTablePropTypes.TreeConfig,
     tableMenu: {
       body: {
         options: [
@@ -149,11 +152,12 @@ export const useDealWithHistoryTableOptions = () => {
         align: 'center',
       },
       {
-        field: 'name',
+        field: '',
         title: '处置配置',
         width: 150,
         showHeaderOverflow: true,
         align: 'center',
+        slots: { default: 'configure' },
       },
       {
         field: '',
@@ -178,8 +182,8 @@ interface OptionsType {
   label: string;
   value: string;
 }
-export const useStatusOptions = (): OptionsType[] =>{
-  return  [
+export const useStatusOptions = (): OptionsType[] => {
+  return [
     {
       label: '处理中',
       value: '1',
@@ -193,15 +197,15 @@ export const useStatusOptions = (): OptionsType[] =>{
       value: '3',
     },
   ];
-}
+};
 
-  // 获取类名
-  export const getClass = (status: number): string => {
-    if (!status) return '';
-    const className = {
-      1: 'processing',
-      2: 'success',
-      3: 'error',
-    };
-    return className[`${status}`];
+// 获取类名
+export const getClass = (status: number): string => {
+  if (!status) return '';
+  const className = {
+    1: 'processing',
+    2: 'success',
+    3: 'error',
   };
+  return className[`${status}`];
+};

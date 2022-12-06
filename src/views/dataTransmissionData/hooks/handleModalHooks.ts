@@ -2,8 +2,7 @@ import { ref, reactive, toRaw } from 'vue';
 
 export const userHandleForm = (formRef) => {
   const formState = reactive({
-    name: undefined,
-    sub: undefined,
+    name: '推送分包信息',
   });
 
   const rules = {

@@ -30,6 +30,7 @@
 <style>
   .status {
     display: inline-block;
+    user-select: none;
   }
   .processing {
     color: #1890ff;
