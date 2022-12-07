@@ -60,7 +60,7 @@
       .value {
         padding: 5px;
         width: calc(100% - 200px);
-        max-height: 177px;
+        min-height: 177px;
         overflow-y: auto;
         border: 1px solid rgb(236, 236, 236);
       }
