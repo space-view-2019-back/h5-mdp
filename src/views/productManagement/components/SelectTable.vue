@@ -168,22 +168,22 @@
     //   productSurvivalStatus: 2,
     //   dataSurvivalStatus: '已删除',
     //   dataStorageType: 'FTP',
-    //   productType: '测试',
-    //   productName: '名称' + index,
-    //   fileSize: 115 * 1024 * 1024,
-    //   startTime: '2022-01-02 11:12:44',
-    //   endTime: '2022-09-02 11:12:44',
+    //   type: '测试',
+    //   name: '名称' + index,
+    //   size: 115 * 1024 * 1024,
+    //   dataStartTime: '2022-01-02 11:12:44',
+    //   dataEndTime: '2022-09-02 11:12:44',
     //   fileTime: '2022-10-25 11:12:44',
-    //   taskNum: 1004,
+    //   periodNum: 1004,
     //   remarks: '备注1',
     // }));
-    // await sleep(500);
     // total.value = tableData.length;
     // tableData = tableData.slice(
     //   (currentPage.current - 1) * currentPage.size,
     //   currentPage.current * currentPage.size,
     // );
     // productGridRef.value?.loadData(tableData);
+
     gridOptions.loading = false;
   };
 

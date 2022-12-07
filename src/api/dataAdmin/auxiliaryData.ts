@@ -1,13 +1,18 @@
 import { useGlobSetting } from '/@/hooks/setting';
 import { defHttp, baseHttp } from '/@/utils/http/axios';
-import { GetAccountInfoModel, showDetailApiModel, getSelectVoApiModel, GetListApiModel } from './model/index';
+import {
+  GetAccountInfoModel,
+  showDetailApiModel,
+  getSelectVoApiModel,
+  GetListApiModel,
+} from './model/index';
 
 enum Api {
-  fileTotal = '/data-process/assistFile/total',
-  download = '/data-process/assistFile/download',
-  getSelectVo = '/data-process/assistFile/getSelectVo',
-  getList = '/data-process/assistFile/list',
-  showDetail = '/data-process/assistFile/showDetail',
+  fileTotal = '/data-manage/assistFile/total',
+  download = '/data-manage/assistFile/download',
+  getSelectVo = '/data-manage/assistFile/getSelectVo',
+  getList = '/data-manage/assistFile/list',
+  showDetail = '/data-manage/assistFile/showDetail',
 }
 
 const globSetting = useGlobSetting();
@@ -25,7 +30,14 @@ export const downloadUrl = globSetting.devUrl + Api.download;
 export const getSelectVoApi = () => baseHttp.get<getSelectVoApiModel>({ url: Api.getSelectVo });
 
 // 辅助文件列表查询
-export const getListApi = (data) => baseHttp.post<GetListApiModel>({ url: Api.getList, data });
+export const getListApi = (data) =>
+  baseHttp.post<GetListApiModel>({
+    url: Api.getList,
+    data,
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
 
 // NCEP文件夹详情
 export const showDetailApi = (data) =>

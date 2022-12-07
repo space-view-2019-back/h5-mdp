@@ -19,7 +19,7 @@ export const useTableOptions = () => {
       {
         field: 'productType',
         title: '产品类型',
-        minWidth: 80,
+        minWidth: 100,
         fixed: 'left',
         showHeaderOverflow: true,
         align: 'center',

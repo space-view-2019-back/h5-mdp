@@ -3,11 +3,11 @@ import { baseHttp } from '/@/utils/http/axios';
 import { GetAccountInfoModel, showDetailApiModel, getSelectVoApiModel, GetListApiModel } from './model/index';
 
 enum Api {
-  fileTotal = '/data-process/assistFile/total',
-  download = '/data-process/assistFile/download',
-  getSelectVo = '/data-process/assistFile/getSelectVo',
-  getList = '/data-process/assistFile/list',
-  showDetail = '/data-process/assistFile/showDetail',
+  fileTotal = '/data-manage/assistFile/total',
+  download = '/data-manage/assistFile/download',
+  getSelectVo = '/data-manage/assistFile/getSelectVo',
+  getList = '/data-manage/assistFile/list',
+  showDetail = '/data-manage/assistFile/showDetail',
 }
 
 const globSetting = useGlobSetting();

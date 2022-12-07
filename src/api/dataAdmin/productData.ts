@@ -33,6 +33,9 @@ export const getProductDataListApi = (data) =>
   baseHttp.post<BasicModel<getProductDataListModel>>({
     url: Api.getProductDataList,
     data,
+    headers: {
+      'Content-Type': 'application/json',
+    },
   });
 
 // 根据产品ID查询数传信息

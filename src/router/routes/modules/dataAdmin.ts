@@ -20,7 +20,7 @@ const router: AppRouteModule = {
       component: () => import('/@/views/auxiliaryData/index.vue'),
       meta: {
         orderNo: 1,
-        title: t('routes.dataAdmin.dataAdmin'),
+        title: t('routes.dataAdmin.auxiliaryData'),
       },
     },
     {

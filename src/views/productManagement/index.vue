@@ -50,7 +50,7 @@
       transition: flex 0.3s;
     }
     .is-select-close {
-      flex: 1;
+      flex: 2;
       min-width: 320px;
       transition: flex 0.3s;
     }
