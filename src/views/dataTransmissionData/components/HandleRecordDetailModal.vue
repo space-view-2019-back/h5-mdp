@@ -1,5 +1,5 @@
 <template>
-  <BasicModal v-bind="$attrs" title="科学数据解析详情">
+  <BasicModal v-bind="$attrs" :title="`${props.type}解析详情`">
     <div class="swapper">
       <div class="progress">
         <div class="label">细分处置进度：</div>
@@ -26,6 +26,7 @@
       dtlList: [];
       logList: [];
     };
+    type: String;
   };
 
   const props = withDefaults(defineProps<PropsType>(), {});
