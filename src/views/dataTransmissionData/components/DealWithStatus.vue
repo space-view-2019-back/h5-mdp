@@ -31,12 +31,17 @@
       type: Array as PropType<Row[]>,
       default: () => [],
     },
+    type: {
+      type: String,
+      default: ''
+    }
   });
 
   const Emits = defineEmits(['showInfo']);
 
   const showInfo = async (item: any) => {
-    Emits('showInfo', item.taskDataId);
+    
+    Emits('showInfo', item.taskDataId, props.type);
   };
 
   const className = {

@@ -238,7 +238,7 @@
       }
       .container {
         flex: 1 1 auto;
-        overflow-y: hidden;
+        overflow-y: auto;
       }
     }
   }
@@ -304,8 +304,6 @@
         font-weight: 700;
         margin-bottom: 12px;
       }
-    }
-    .container {
     }
   }
   :deep(.ant-modal-footer) {

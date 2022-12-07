@@ -11,7 +11,7 @@
     >
       <template #status="{ row }">
         <div>
-          <DealWithStatus :data="row.taskLogList" @showInfo="showDealWithStatusInfo" />
+          <DealWithStatus :data="row.taskLogList" @showInfo="showDealWithStatusInfo" :type="row.type" />
         </div>
       </template>
 
@@ -28,6 +28,7 @@
       :data="infoData"
       width="60%"
       :minHeight="300"
+      :type="infoType"
       @ok="openHandleRecordDetail(false)"
     />
   </div>
@@ -60,11 +61,13 @@
   const gridOptions = reactive(useDealWithHistoryTableOptions() as VxeGridProps);
 
   const infoData = ref();
-  const showDealWithStatusInfo = async (id: string) => {
+  const infoType = ref('')
+  const showDealWithStatusInfo = async (id: string, type: string) => {
+
     const { info, success } = await getHandleRecordDetail(id);
     if (success) {
       infoData.value = info;
-      console.log(info);
+      infoType.value = type
       openHandleRecordDetail();
     }
   };
