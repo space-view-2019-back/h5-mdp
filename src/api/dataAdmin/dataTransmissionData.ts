@@ -11,8 +11,10 @@ import {
   getDataListApiModel,
   getHandleRecordModal,
   getDataTransInfoModal,
+  getHandleRecordDetailModal,
 } from './model/index';
 
+// POST获取处理记录详情
 enum Api {
   getSatelliteList = '/data-manage/taskData/getSatelliteList',
   getFileTypeList = '/data-manage/taskData/getFileTypeList',
@@ -21,6 +23,7 @@ enum Api {
   download = '/data-manage/taskData/download',
   getHandleRecord = '/data-manage/taskData/getHandleRecord',
   getDataTransInfo = '/data-manage/taskData/getDataTransInfo',
+  getHandleRecordDetail = '/data-manage/taskData/getHandleRecordDetail',
 }
 
 const globSetting = useGlobSetting();
@@ -87,3 +90,16 @@ export const getDataTransInfo = (data: getDataTransInfoParams) =>
     url: Api.getDataTransInfo,
     data,
   });
+
+/**
+ * 获取处理记录详情
+ * @param dataId 数据Id
+ */
+export const getHandleRecordDetail = (dataId: number | string) => {
+  return baseHttp.post<BasicModel<getHandleRecordDetailModal>>({
+    url: Api.getHandleRecordDetail,
+    data: {
+      dataId,
+    },
+  });
+};

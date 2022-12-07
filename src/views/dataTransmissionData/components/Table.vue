@@ -9,13 +9,13 @@
       show-overflow
       :row-config="{ keyField: 'id' }"
       :column-config="{ resizable: true }"
+      :tree-config="{ transform: true, rowField: 'id', parentField: 'parentId' }"
       :menu-config="gridOptions.tableMenu"
-      :tree-config="gridOptions.treeConfig"
       :data="gridOptions.tableData"
       @menu-click="contextMenuClickEvent"
     >
-      <vxe-column  type="seq" width="150" title="序号" tree-node> </vxe-column>
-      <vxe-column field="type" title="数据类型" #default="{ row }" >
+      <vxe-column type="seq" width="150" title="序号" tree-node> </vxe-column>
+      <vxe-column field="type" title="数据类型" #default="{ row }">
         <Tag color="processing" v-if="row.status"> {{ row.type }} </Tag>
       </vxe-column>
       <vxe-column field="name" title="数据名称" #default="{ row }">
@@ -51,7 +51,7 @@
     </div>
 
     <FolderInfoModal
-      width="60%"
+      width="70%"
       :showCancelBtn="false"
       :showOkBtn="false"
       :minHeight="600"
@@ -61,9 +61,8 @@
       @register="register"
     />
 
-
     <!-- 数据处理弹窗 -->
-    <HandleModal  width="30%" @register="HandleModalRegister" />
+    <Setting width="30%" @register="HandleModalRegister"  @ok="handleModalOpen(false)" />
   </div>
 </template>
 
@@ -73,7 +72,7 @@
   import { VxeTableInstance, VxeTableEvents } from 'vxe-table';
   import { useModal } from '/@/components/Modal';
   import FolderInfoModal from './FolderInfoModal.vue';
-  import HandleModal from "./handleModal.vue";
+  import Setting from './Setting.vue';
   import HandleStatus from './handleStatus.vue';
   import { downloadUrl } from '/@/api/dataAdmin/dataTransmissionData';
   import EventBus from '../../../utils/eventBus';
@@ -97,9 +96,20 @@
   onMounted(() => {
     EventBus.$on('changeList', (list) => {
       total.value = list.total;
-      setList(list.records);
+      const res = getSubDataList(list.records).flat(Infinity);
+      setList(res);
     });
   });
+
+  const getSubDataList = (data: []) => {
+    return data.map((item: any) => {
+      if (item.subDataList) {
+        return [...getSubDataList(item.subDataList), item];
+      }
+      return item;
+    });
+  };
+
   onUnmounted(() => {
     EventBus.$off('changeList');
   });
@@ -150,7 +160,7 @@
   // 打开处理弹窗
   const openHandleModal = () => {
     handleModalOpen();
-  }
+  };
 
   // 获取状态
   const getStatus = (status: number) => {

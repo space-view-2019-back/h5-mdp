@@ -25,7 +25,10 @@
         <div class="details">
           <div>本日数传接收情况：</div>
           <div>
-            <div> 实收数传：{{ dataTransmissionDetails.receiveSize }} </div>
+            <div>
+              实收数传：{{ dataTransmissionDetails.receiveSize }}/
+              {{ dataTransmissionDetails.waitReceiveSize }}
+            </div>
             <Tooltip placement="bottom">
               <template #title>未处理/处理中/处理成功/处理失败</template>
               <div>
@@ -70,19 +73,22 @@
     receiveSize: '0',
     successSize: '0',
     waitSize: '0',
+    waitReceiveSize: '0'
   });
 
   // 表单数据监听
   const basicForm = ref<any>(null);
   const changeFrom = () => {
     nextTick(async () => {
-      const store  = useDataTransmission();
+      const store = useDataTransmission();
       const query = { ...page };
       const values = basicForm.value.getFieldsValue();
       let { satelliteId, type, times, handleStatusList } = values;
       // 更新本日数传接收情况
-      const { status, info } = await getTotalApi(satelliteId);
-      if (status) {
+      const { success, info } = await getTotalApi(satelliteId);
+      console.log();
+
+      if (success) {
         dataTransmissionDetails.value = info;
       }
       // 更新table数据
@@ -114,7 +120,7 @@
       }
     });
     setProps({ schemas: [...schemas] });
-    basicForm.value.setFieldsValue({ satelliteId: props.satelliteOptions[0]?.value || '' })
+    basicForm.value.setFieldsValue({ satelliteId: props.satelliteOptions[0]?.value || '' });
     clearTimeout(timer);
     timer = setTimeout(() => {
       changeFrom();
@@ -129,12 +135,11 @@
   } as unknown as RangePickerValue;
 
   // 分页触发
-  let page: pageDataType = { size: 10, current: 1 };
+  let page: pageDataType = { size: 12, current: 1 };
   EventBus.$on('pageChange', (data: pageDataType) => {
     page = data;
     changeFrom();
   });
-
 </script>
 
 <style lang="less" scoped>
