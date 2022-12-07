@@ -7,6 +7,7 @@ import {
   getProductDataListModel,
   getProductDataDetailModel,
 } from './model/index';
+import { useGlobSetting } from '/@/hooks/setting';
 
 enum Api {
   getSatelliteList = '/data-manage/taskData/getSatelliteList',
@@ -14,7 +15,13 @@ enum Api {
   getProductDataList = '/data-manage/productData/list',
   getDataTrans = '/data-manage/productData/getDataTrans',
   update = '/data-manage/productData/update',
+  download = '/data-manage/taskData/download',
 }
+
+const globSetting = useGlobSetting();
+
+// 文件下载
+export const downloadUrl = globSetting.devUrl + Api.download;
 
 // 获取卫星列表
 export const getSatelliteListApi = () =>

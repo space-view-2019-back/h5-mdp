@@ -56,7 +56,7 @@
   import { getSize, download } from '/@/utils/index';
   import FolderInfoModal from './FolderInfoModal.vue';
   import { useModal } from '/@/components/Modal';
-  import { downloadUrl } from '/@/api/dataAdmin/auxiliaryData';
+  import { downloadUrl } from '/@/api/dataAdmin/productData';
   import { getProductDataListApi, getDataTransApi } from '/@/api/dataAdmin/productData';
   import EventBus from '/@/utils/eventbus';
   import { useMessage } from '/@/hooks/web/useMessage';
@@ -121,9 +121,10 @@
 
   // 下载文件
   const downloadFile = (row) => {
-    const url = `${downloadUrl}?idList=${row.id}`;
+    const url = `${downloadUrl}?dataId=${row.id}`;
     const fileName = `${row.id}.txt`;
     console.log(url);
+    console.log(row.id);
     download(url, fileName);
   };
   const total = ref(0);

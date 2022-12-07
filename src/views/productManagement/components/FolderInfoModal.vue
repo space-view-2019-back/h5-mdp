@@ -63,18 +63,17 @@
           </div>
           <div class="item"
             ><span> 产品存储位置： </span>
-            <span>{{ props.productDetail.storageInfo || '未知' }}</span>
-            <!-- <EditInput
-              type="input"
-              field="productStorageLocation"
-              :content="props.productDetail.productStorageLocation"
-              @changeContent="changeContent"
-            /> -->
+            <div class="item-tooltip">
+              <Tooltip>
+                <template #title>{{ props.productDetail.filePath }}</template>
+                {{ props.productDetail.filePath }}
+              </Tooltip>
+            </div>
           </div>
           <div class="item"
             ><span>产品存活状态：</span>
             <Tag color="processing">
-              <div>{{ getLabel(statusOptions, props.productDetail.status) }}</div>
+              <div>{{ '存活' || getLabel(statusOptions, props.productDetail.status) }}</div>
             </Tag>
           </div>
           <div class="item"
@@ -94,7 +93,9 @@
           </div>
           <div class="item">
             <span>数传存活状态：</span>
-            <Tag color="processing">{{ getLabel(statusOptions, props.dataDetail.status) }} </Tag>
+            <Tag color="processing"
+              >{{ '存活' || getLabel(statusOptions, props.dataDetail.status) }}
+            </Tag>
           </div>
           <div class="item"
             ><span>任务圈号：</span>
@@ -107,7 +108,7 @@
           </div>
           <div class="item"
             >产品大小：
-            <!-- {{ getProductSize(props.productDetail.size) }} -->
+            {{ getProductSize(props.productDetail.size) }}
           </div>
           <div class="item-textarea"
             ><span>产品备注：</span>
@@ -195,7 +196,7 @@
   };
   //获取文件大小
   const getProductSize = (size?: number) => {
-    console.log(size)
+    console.log(size);
     if (!size) return '未知';
     return getSize(size);
   };
@@ -237,7 +238,7 @@
       }
       .container {
         flex: 1 1 auto;
-        overflow-y: auto;
+        overflow-y: hidden;
       }
     }
   }
